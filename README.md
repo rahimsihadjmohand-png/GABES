@@ -15,7 +15,7 @@ GABES runs exclusively on 64-bit Windows platforms and provides a graphical user
 
 GABES also provides integrated post-processing tools for visualizing and analyzing computed results. Displacements, stresses, and strains can be evaluated at boundary and interior points and visualized using color maps and deformed configurations. Numerical results can also be extracted as tabulated data and exported in CSV format for further analysis and reporting.
 
-## RELEASE NOTES – GABES v2.0.0
+## RELEASE NOTES – GABES v2.0.1
 This release introduces a major update to GABES, featuring substantial improvements to the Boundary Element Method (BEM) solver and its underlying H-Matrix framework.
 
 The main changes include:
