@@ -1498,7 +1498,7 @@ double Element::RegularIntegral(double (Element::* Func)(const Vertex&, int, int
 
 		I *= 0.5;
 	}
-	else
+	/*else
 	{
 		for (size_t t = 0; t < 448; t++)
 		{
@@ -1513,14 +1513,26 @@ double Element::RegularIntegral(double (Element::* Func)(const Vertex&, int, int
 		}
 
 		I *= 0.5;
-	}
-	/*else
+	}*/
+	else // Subdivide the element
 	{
-		if (Func == (&Element::U_))
-			I = RegularIntegral(&Element::_U_, SrcPt, i, j, l);
-		else if (Func == (&Element::T_))
-			I = RegularIntegral(&Element::_T_, SrcPt, i, j, l);
-	}*/	
+		Vertex& V1 = *m_pV1;
+		Vertex& V2 = *m_pV2;
+		Vertex& V3 = *m_pV3;
+		Vertex Va = (V1 + V2) / 2.0;
+		Vertex Vb = (V2 + V3) / 2.0;
+		Vertex Vc = (V3 + V1) / 2.0;
+
+		Element_C E1(V1, Va, Vc);
+		Element_C E2(Va, V2, Vb);
+		Element_C E3(Vc, Vb, V3);
+		Element_C E4(Va, Vb, Vc);
+
+		I += E1.RegularIntegral(Func, SrcPt, i, j, l);
+		I += E2.RegularIntegral(Func, SrcPt, i, j, l);
+		I += E3.RegularIntegral(Func, SrcPt, i, j, l);
+		I += E4.RegularIntegral(Func, SrcPt, i, j, l);
+	}
 
 	return I;
 }
@@ -1558,7 +1570,7 @@ double Element::RegularIntegral(double (Element::* Func)(const Vertex&, int, int
 
 		I *= 0.5;
 	}
-	else
+	/*else
 	{
 		for (size_t t = 0; t < 448; t++)
 		{
@@ -1578,18 +1590,26 @@ double Element::RegularIntegral(double (Element::* Func)(const Vertex&, int, int
 		}
 
 		I *= 0.5;
-	}
-	/*else
-	{
-		if (Func == (&Element::D_))
-			I = RegularIntegral(&Element::_D_, SrcPt, i, j, k, l);
-		else if (Func == (&Element::S_))
-			I = RegularIntegral(&Element::_S_, SrcPt, i, j, k, l);
-		else if (Func == (&Element::W_))
-			I = RegularIntegral(&Element::_W_, SrcPt, i, j, k, l);
-		else if (Func == (&Element::V_))
-			I = RegularIntegral(&Element::_V_, SrcPt, i, j, k, l);
 	}*/
+	else // Subdivide the element
+	{
+		Vertex& V1 = *m_pV1;
+		Vertex& V2 = *m_pV2;
+		Vertex& V3 = *m_pV3;
+		Vertex Va = (V1 + V2) / 2.0;
+		Vertex Vb = (V2 + V3) / 2.0;
+		Vertex Vc = (V3 + V1) / 2.0;
+
+		Element_C E1(V1, Va, Vc);
+		Element_C E2(Va, V2, Vb);
+		Element_C E3(Vc, Vb, V3);
+		Element_C E4(Va, Vb, Vc);
+
+		I += E1.RegularIntegral(Func, SrcPt, i, j, k, l);
+		I += E2.RegularIntegral(Func, SrcPt, i, j, k, l);
+		I += E3.RegularIntegral(Func, SrcPt, i, j, k, l);
+		I += E4.RegularIntegral(Func, SrcPt, i, j, k, l);
+	}
 
 	return I;
 }

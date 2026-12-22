@@ -48,7 +48,7 @@ public:
 	CPoint m_GrabPoint;
 	float m_Width, m_W2;
 	float m_Height, m_H2;
-	const float m_fNear, m_fFar;
+	float m_fNear, m_fFar;
 	IDirect3DDevice9* GetD3dDevice() { return m_pD3ddev; }
 	BEM_3D::ReferenceFrame* m_pTempRefFrame; // This is used for visualization while we create a new frame
 

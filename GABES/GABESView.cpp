@@ -826,6 +826,12 @@ void CGABESView::SetGeometryPipeline()
 	D3DXMatrixLookAtRH(&view, &Eye, &LookAt, &Up);
 	m_pD3ddev->SetTransform(D3DTS_VIEW, &view);
 
+
+	// Set the near and far planes
+	m_fNear = max(0.01f, 0.01f * R);
+	m_fFar = 10.0f * R;
+
+
 	// Set the Projection Matrix
 	D3DXMatrixPerspectiveFovRH(&proj, D3DX_PI / 4.0f, m_W2 / m_H2, m_fNear, m_fFar);
 	m_pD3ddev->SetTransform(D3DTS_PROJECTION, &proj);
