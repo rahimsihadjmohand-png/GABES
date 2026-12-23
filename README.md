@@ -68,7 +68,7 @@ After extracting the archive, the main contents include:
 - `H2Lib/` — H2Lib C source code and Visual Studio project files.
 - `doc/` — The User Guide. and GUI Command Activation Table.
 - `GABES.sln` — The main Visual Studio solution.
-- `Dependencies.props` and `Dependencies.props.example` — Dependency configuration files.
+- `Dependencies.props.example` — Dependency configuration file template.
 - `Directory.Build.props` — Shared MSBuild configuration.
 - `.gitattributes` — Git configuration for the repository.
 - `LICENSE` — License terms.
@@ -78,7 +78,7 @@ After extracting the archive, the main contents include:
 
 Microsoft Visual Studio is mandatory for compiling the source code. Microsoft provides free editions of Visual Studio, including Visual Studio Community: [Visual Studio downloads](https://visualstudio.microsoft.com/downloads/)
 
-The project is currently configured for Visual Studio 2022 and uses the Platform Toolset `v143`. Before building the project with another Visual Studio version, change the Platform Toolset in Visual Studio to match the toolset installed with that version. For example, if you are using Visual Studio 2026, change the Platform Toolset to `v145`.
+The project is currently configured for Visual Studio 2022 and uses the Platform Toolset `v143`. Before building the project with another Visual Studio version, change the Platform Toolset in Visual Studio to match the toolset installed with that version. For example, if you are using Visual Studio 2026, change the Platform Toolset to `v145`. This should be applied for both GABES and H2Lib projects in both Debug and Release build configurations. This can be changed by using the Project's Properties Dialog (General -> Plateform Toolset)
 
 ### 1.4. Third-Party Dependencies
 
