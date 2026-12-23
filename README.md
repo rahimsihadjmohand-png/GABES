@@ -78,7 +78,9 @@ After extracting the archive, the main contents include:
 
 Microsoft Visual Studio is mandatory for compiling the source code. Microsoft provides free editions of Visual Studio, including Visual Studio Community: [Visual Studio downloads](https://visualstudio.microsoft.com/downloads/)
 
-The project is currently configured for Visual Studio 2022 and uses the Platform Toolset `v143`. Before building the project with another Visual Studio version, change the Platform Toolset in Visual Studio to match the toolset installed with that version. For example, if you are using Visual Studio 2026, change the Platform Toolset to `v145`. This should be applied for both GABES and H2Lib projects in both Debug and Release build configurations. This can be changed in the Project Properties dialog under **General > Platform Toolset**.
+The project is currently configured for Visual Studio 2022 and uses the Platform Toolset `v143`. Before building the project with another Visual Studio version, change the Platform Toolset in Visual Studio to match the toolset installed with that version. For example, if you are using Visual Studio 2026, change the Platform Toolset to `v145`.
+
+To change it, open **View > Solution Explorer**, right-click the **GABES** project, and select **Properties**. In the Properties dialog, set **Configuration** to **All Configurations** and **Platform** to **x64**, then select **Configuration Properties > General** and choose the installed toolset from **Platform Toolset**. Repeat these steps for the **H2Lib** project. Using **All Configurations** applies the setting to both Debug and Release.
 
 ### 1.4. Third-Party Dependencies
 
