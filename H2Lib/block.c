@@ -9,7 +9,8 @@
 #include <stdio.h>
 #include <math.h>
 #ifdef USE_CAIRO
-#include <cairo/cairo.h>
+//#include <cairo/cairo.h>
+#include <cairo.h>
 #endif
 #ifdef USE_FREEGLUT
 #include <GL/freeglut.h>

@@ -66,16 +66,29 @@ BOOL CGABESDoc::OnNewDocument()
 
 	// TODO: add reinitialization code here
 	// (SDI documents will reuse this document)
+	
+	// Clear the existing model and delete all the reference frames
 	m_Model.ClearAll();
 
+	
+	for (BEM_3D::ReferenceFrame* pRefFrame : m_ReferenceFrames)
+	{
+		if (pRefFrame)
+			delete pRefFrame;
+	}
+
+	m_ReferenceFrames.clear();
+
+
+	// Reset the wordking directory, file name and File type to "Empty"
 	m_Model.SetWorkingDirectory(_T(""));
 	m_Model.SetFileName(_T(""));
 	m_Model.SetFileType(_T(""));
-
+	
+	
 	// Reset the selections
 	CMainFrame* pMainFrame = (CMainFrame*)AfxGetMainWnd();
 	CGABESView* pView = (CGABESView*)pMainFrame->GetActiveView();
-
 	pView->ResetSelections();
 
 
@@ -83,7 +96,9 @@ BOOL CGABESDoc::OnNewDocument()
 	pMainFrame->m_ModelTreePanel.UpdateTreeCtrl();
 	pMainFrame->m_infoPanel.UpdateInfo();
 
-	
+	// Make the post processing mode False and update the corresponding GUI components
+	pView->m_bPostProcessing = false;
+	pView->UpdatePostProcessingGUIMode();
 
 	return TRUE;
 }
@@ -284,6 +299,9 @@ BOOL CGABESDoc::OnOpenDocument(LPCTSTR lpszPathName)
 	pMainFrame->m_ModelTreePanel.UpdateTreeCtrl();
 	pMainFrame->m_infoPanel.UpdateInfo();
 
-	return TRUE;
+	// Make the post processing mode true and update the corresponding GUI components
+	pView->m_bPostProcessing = true;
+	pView->UpdatePostProcessingGUIMode();
 
+	return TRUE;
 }

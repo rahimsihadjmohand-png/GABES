@@ -117,7 +117,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	
 
 	// Create the Info panel
-	m_infoPanel.Create(_T("Information"), this, CRect(0, 0, 350, 300),
+	m_infoPanel.Create(_T("Information"), this, CRect(0, 0, 350, 150),
 		TRUE, ID_INFO_PANEL,
 		WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_CLIPSIBLINGS | CBRS_ALIGN_RIGHT | CBRS_FLOAT_MULTI);
 

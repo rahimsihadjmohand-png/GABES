@@ -656,7 +656,11 @@ void CGABESView::OnFileLoadMeshFromFile()
 
 	// Restore the previous cursor
 	SetCursor(hPrevCursor);
+
+	// Make the post processing mode False 
+	m_bPostProcessing = false;
 }
+
 
 void CGABESView::OnSize(UINT nType, int cx, int cy)
 {
@@ -1402,6 +1406,10 @@ void CGABESView::OnFileDeleteModel()
 
 	// Restore the previous cursor
 	SetCursor(hPrevCursor);
+
+	// Make the post processing mode False and update the corresponding GUI components
+	m_bPostProcessing = false;
+	UpdatePostProcessingGUIMode();
 }
 
 void CGABESView::OnUpdateFileLoadMeshFile(CCmdUI* pCmdUI)
@@ -1411,7 +1419,7 @@ void CGABESView::OnUpdateFileLoadMeshFile(CCmdUI* pCmdUI)
 	if (pModel == nullptr)
 		return;
 
-	bool bEnable = pModel->IsModelEmpty() && !pModel->m_bLengthyJob && !m_bPostProcessing ;
+	bool bEnable = pModel->IsModelEmpty() && !pModel->m_bLengthyJob;
 
 	pCmdUI->Enable(bEnable);
 }
@@ -1422,7 +1430,7 @@ void CGABESView::OnUpdateFileDeleteModel(CCmdUI* pCmdUI)
 	if (pModel == nullptr)
 		return;
 
-	bool bEnable = !pModel->IsModelEmpty() && !pModel->m_bLengthyJob && !m_bPostProcessing;
+	bool bEnable = !pModel->IsModelEmpty() && !pModel->m_bLengthyJob;
 	pCmdUI->Enable(bEnable);
 }
 
@@ -1799,17 +1807,14 @@ void CGABESView::OnBemSetDeformationScale()
 	pModel->UpdateVertexBuffer(m_pD3ddev, m_bPostProcessing);
 }
 
-void CGABESView::OnBemPostProcessingMode()
+void CGABESView::UpdatePostProcessingGUIMode()
 {
-	// TODO: Add your command handler code here
-	m_bPostProcessing = !m_bPostProcessing;
-
 	if (m_bPostProcessing) // If the post-Processing Mode is just choosen by the user 
 		//force the output to an un-deformed body and Von-Mises Stress output mode
 	{
 		// Show the deformed configuration
 		BEM_3D::Vertex::m_bIncludeDisplacements = false;
-		
+
 		// Force the Mode to Von-Mises
 		pModel->SetOutputMode(BEM_3D::S_VON_MISES);
 		pModel->UpdateVertexBuffer(m_pD3ddev, m_bPostProcessing);
@@ -1838,6 +1843,15 @@ void CGABESView::OnBemPostProcessingMode()
 	}
 
 	pModel->UpdateVertexBuffer(m_pD3ddev, m_bPostProcessing);
+}
+
+
+void CGABESView::OnBemPostProcessingMode()
+{
+	// TODO: Add your command handler code here
+	m_bPostProcessing = !m_bPostProcessing;
+
+	UpdatePostProcessingGUIMode();
 }
 
 void CGABESView::OnUpdateBemPostProcessingMode(CCmdUI* pCmdUI)
@@ -1893,28 +1907,28 @@ void CGABESView::OnUpdateBcsCheckShowFixations(CCmdUI* pCmdUI)
 void CGABESView::OnUpdateFileNew(CCmdUI* pCmdUI)
 {
 	// TODO: Add your command update UI handler code here
-	bool bEnable = !m_bPostProcessing && !pModel->m_bLengthyJob;
+	bool bEnable = !pModel->m_bLengthyJob;
 	pCmdUI->Enable(bEnable);
 }
 
 void CGABESView::OnUpdateFileOpen(CCmdUI* pCmdUI)
 {
 	// TODO: Add your command update UI handler code here
-	bool bEnable = !m_bPostProcessing && !pModel->m_bLengthyJob;
+	bool bEnable = !pModel->m_bLengthyJob;
 	pCmdUI->Enable(bEnable);
 }
 
 void CGABESView::OnUpdateFileSave(CCmdUI* pCmdUI)
 {
 	// TODO: Add your command update UI handler code here
-	bool bEnable = !m_bPostProcessing && !pModel->m_bLengthyJob;
+	bool bEnable = !pModel->m_bLengthyJob;
 	pCmdUI->Enable(bEnable);
 }
 
 void CGABESView::OnUpdateFileSaveAs(CCmdUI* pCmdUI)
 {
 	// TODO: Add your command update UI handler code here
-	bool bEnable = !m_bPostProcessing && !pModel->m_bLengthyJob;
+	bool bEnable = !pModel->m_bLengthyJob;
 	pCmdUI->Enable(bEnable);
 }
 
@@ -2185,6 +2199,8 @@ void CGABESView::OnUpdateBemCheckShowMaxLocation(CCmdUI* pCmdUI)
 	bool bEnable = !pModel->IsModelEmpty() && !pModel->m_bLengthyJob && m_bPostProcessing;
 	pCmdUI->Enable(bEnable);
 }
+
+
 
 
 

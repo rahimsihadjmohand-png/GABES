@@ -28,7 +28,8 @@ typedef h2matrix *ph2matrix;
 typedef const h2matrix *pch2matrix;
 
 #ifdef USE_CAIRO
-#include <cairo/cairo.h>
+//#include <cairo/cairo.h>
+#include <cairo.h>
 #endif
 
 #include "amatrix.h"

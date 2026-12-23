@@ -35,7 +35,8 @@ typedef curve2d *pcurve2d;
 typedef const curve2d *pccurve2d;
 
 #ifdef USE_CAIRO
-#include <cairo/cairo.h>
+//#include <cairo/cairo.h>
+#include <cairo.h>
 #endif
 
 #include "settings.h"

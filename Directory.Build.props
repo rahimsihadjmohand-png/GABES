@@ -1,0 +1,5 @@
+
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)Dependencies.props"
+          Condition="Exists('$(MSBuildThisFileDirectory)Dependencies.props')" />
+</Project>

@@ -91,6 +91,7 @@ public:
 // Operations
 public:
 	void ResetSelections(); // Resets all the Selections in case of Greate Modifications (New File, New Geometry ...etc)
+	void UpdatePostProcessingGUIMode();   // Updates the GUI depending on the state of the postProcessing mode (true or false)
 
 private:
 	void HitTestElements(float xScreenPos, float yScreenPos);  // Returns the index of the closest element traversed by the generated ray
@@ -253,6 +254,7 @@ public:
 	afx_msg void OnUpdateBemPreviewHmatrix(CCmdUI* pCmdUI);
 	afx_msg void OnBemSetHmatrixParameters();
 	afx_msg void OnUpdateBemSetHmatrixParameters(CCmdUI* pCmdUI);
+	
 };
 
 #ifndef _DEBUG  // debug version in GABESView.cpp

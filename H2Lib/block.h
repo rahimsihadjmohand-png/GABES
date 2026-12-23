@@ -27,7 +27,8 @@ typedef block *pblock;
 typedef const block *pcblock;
 
 #ifdef USE_CAIRO
-#include <cairo/cairo.h>
+//#include <cairo/cairo.h>
+#include <cairo.h>
 #endif
 
 #include "cluster.h"

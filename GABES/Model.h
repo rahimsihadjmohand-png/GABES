@@ -180,8 +180,8 @@ namespace BEM_3D
 		
 		// BEM Data
 		// Vertex DOFs
-		std::vector<Vertex*> m_DOF_Vertices; // A vector of DOF vertices which can be diffrent from geometrical vertices
-		// The vertex pointers are sallow copies and are not owned by the vector 
+		std::vector<Vertex*> m_DOF_Vertices; // A vector of collocation vertices which can be diffrent from geometrical vertices
+		                                     // The vertex pointers are shallow copies and are not owned by the vector 
 
 		// BEM Linear System Vectors		                    
 		double* b;            // The Right Hand Side vector (RHS)

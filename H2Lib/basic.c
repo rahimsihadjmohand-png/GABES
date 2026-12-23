@@ -17,8 +17,10 @@
 #endif
 
 #ifdef USE_CAIRO
-#include <cairo/cairo.h>
-#include <cairo/cairo-pdf.h>
+//#include <cairo/cairo.h>
+//#include <cairo/cairo-pdf.h>
+#include <cairo.h>
+#include <cairo-pdf.h>
 #endif
 
 #ifdef USE_OPENMP

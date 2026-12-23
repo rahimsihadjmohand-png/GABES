@@ -24,7 +24,8 @@ typedef stopwatch *pstopwatch;
 #include <assert.h>
 #include <stdarg.h>
 #ifdef USE_CAIRO
-#include <cairo/cairo.h>
+//#include <cairo/cairo.h>
+#include <cairo.h>
 #endif
 
 #include "settings.h"

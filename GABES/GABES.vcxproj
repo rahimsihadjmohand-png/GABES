@@ -24,7 +24,7 @@
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <UseOfMfc>Dynamic</UseOfMfc>
-    <UseInteloneMKL>Parallel</UseInteloneMKL>
+    <UseInteloneMKL>No</UseInteloneMKL>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
@@ -32,7 +32,7 @@
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <UseOfMfc>Dynamic</UseOfMfc>
-    <UseInteloneMKL>Parallel</UseInteloneMKL>
+    <UseInteloneMKL>No</UseInteloneMKL>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -48,17 +48,23 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(IncludePath);C:\Program Files %28x86%29\Microsoft DirectX SDK %28June 2010%29\Include;$(SolutionDir)\H2Lib;C:\vcpkg\packages\cairo_x64-windows\include;C:\vcpkg\packages\cairo_x64-windows\include\cairo</IncludePath>
-    <LibraryPath>$(SolutionDir)\bin\H2Lib\Debug;$(LibraryPath);C:\Program Files %28x86%29\Microsoft DirectX SDK %28June 2010%29\Lib\x64;C:\vcpkg\packages\cairo_x64-windows\debug\lib</LibraryPath>
-    <ExecutablePath>$(ExecutablePath)</ExecutablePath>
+    <IncludePath>$(IncludePath);$(DIRECTX_DIR)\Include;$(SolutionDir)\H2Lib;$(BLAS_DIR)\include;$(CAIRO_DIR)\include</IncludePath>
+    <LibraryPath>$(LibraryPath);$(SolutionDir)\bin\H2Lib\Debug;$(DIRECTX_DIR)\lib\x64;$(BLAS_DIR)\lib;$(CAIRO_DIR)\lib\x64</LibraryPath>
+    <ExecutablePath>$(CAIRO_DIR)\lib\x64;$(ExecutablePath)</ExecutablePath>
     <OutDir>$(SolutionDir)\bin\GABES\Debug</OutDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(SolutionDir)\H2Lib;$(IncludePath);C:\Program Files %28x86%29\Microsoft DirectX SDK %28June 2010%29\Include;C:\vcpkg\packages\cairo_x64-windows\include;C:\vcpkg\packages\cairo_x64-windows\include\cairo</IncludePath>
-    <LibraryPath>C:\vcpkg\packages\cairo_x64-windows\lib;$(SolutionDir)\bin\H2Lib\Release;$(LibraryPath);C:\Program Files %28x86%29\Microsoft DirectX SDK %28June 2010%29\Lib\x64</LibraryPath>
-    <ExecutablePath>$(ExecutablePath)</ExecutablePath>
+    <IncludePath>$(IncludePath);$(DIRECTX_DIR)\Include;$(SolutionDir)\H2Lib;$(BLAS_DIR)\include;$(CAIRO_DIR)\include</IncludePath>
+    <LibraryPath>$(LibraryPath);$(DIRECTX_DIR)\lib\x64;$(SolutionDir)\bin\H2Lib\Release;$(BLAS_DIR)\lib;$(CAIRO_DIR)\lib\x64</LibraryPath>
+    <ExecutablePath>$(CAIRO_DIR)\lib\x64;$(ExecutablePath)</ExecutablePath>
     <OutDir>$(SolutionDir)\bin\GABES\Release</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgManifestInstall>false</VcpkgManifestInstall>
+    <VcpkgAutoLink>false</VcpkgAutoLink>
+    <VcpkgApplocalDeps>false</VcpkgApplocalDeps>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -71,7 +77,7 @@
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
-      <AdditionalDependencies>d3d9.lib;d3dx9.lib;H2Lib.lib;cairo.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d9.lib;d3dx9.lib;H2Lib.lib;libopenblas.lib;cairo.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Midl>
       <MkTypLibCompatible>false</MkTypLibCompatible>
@@ -83,6 +89,11 @@
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
+    <PostBuildEvent>
+      <Command>copy /Y "$(BLAS_DIR)\bin\libopenblas.dll" "$(OutDir)"
+
+copy /Y "$(CAIRO_DIR)\lib\x64\cairo.dll" "$(OutDir)"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -99,7 +110,7 @@
       <SubSystem>Windows</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
-      <AdditionalDependencies>d3d9.lib;d3dx9.lib;H2Lib.lib;cairo.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d9.lib;d3dx9.lib;H2Lib.lib;libopenblas.lib;cairo.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Midl>
       <MkTypLibCompatible>false</MkTypLibCompatible>
@@ -111,6 +122,11 @@
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
+    <PostBuildEvent>
+      <Command>copy /Y "$(BLAS_DIR)\bin\libopenblas.dll" "$(OutDir)"
+
+copy /Y "$(CAIRO_DIR)\lib\x64\cairo.dll" "$(OutDir)"</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="DlgGenerateDomainResponseReport.h" />

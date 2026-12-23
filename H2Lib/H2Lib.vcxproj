@@ -160,14 +160,14 @@
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
-    <UseInteloneMKL>Parallel</UseInteloneMKL>
+    <UseInteloneMKL>No</UseInteloneMKL>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
-    <UseInteloneMKL>Parallel</UseInteloneMKL>
+    <UseInteloneMKL>No</UseInteloneMKL>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -182,16 +182,21 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>C:\vcpkg\packages\cairo_x64-windows\include\cairo;C:\vcpkg\packages\cairo_x64-windows\include;$(IncludePath)</IncludePath>
-    <LibraryPath>C:\vcpkg\packages\cairo_x64-windows\lib;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(BLAS_DIR)\include;$(CAIRO_DIR)\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(BLAS_DIR)\lib;$(CAIRO_DIR)\lib\x64;$(LibraryPath)</LibraryPath>
     <OutDir>..\bin\H2Lib\Release</OutDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>C:\vcpkg\packages\cairo_x64-windows\include\cairo;C:\vcpkg\packages\cairo_x64-windows\include;$(IncludePath)</IncludePath>
-    <LibraryPath>C:\vcpkg\packages\cairo_x64-windows\debug\lib;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(BLAS_DIR)\include;$(CAIRO_DIR)\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(BLAS_DIR)\lib;$(CAIRO_DIR)\lib\x64;$(LibraryPath)</LibraryPath>
     <OutDir>$(SolutionDir)\bin\H2Lib\Debug</OutDir>
   </PropertyGroup>
-  <PropertyGroup Label="Vcpkg" />
+  <PropertyGroup Label="Vcpkg">
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <VcpkgManifestInstall>false</VcpkgManifestInstall>
+    <VcpkgAutoLink>false</VcpkgAutoLink>
+    <VcpkgApplocalDeps>false</VcpkgApplocalDeps>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
