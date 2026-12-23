@@ -143,9 +143,9 @@ Feedback from users and researchers is highly appreciated. Comments, constructiv
 
 Readers are encouraged to share their observations, report issues, and propose improvements through the project's GitHub repository or by contacting the author directly 
 
-**Rahim Si Hadj Mohand** 
+**author:** Rahim Si Hadj Mohand  
 
-**email** rahim.si_hadj_mohand@g.enp.edu.dz
+**email:** rahim.si_hadj_mohand@g.enp.edu.dz
 
 **Laboratory:** Laboratory of Green and Mechanical Development (LGMD)  
 
