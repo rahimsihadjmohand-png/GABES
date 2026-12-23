@@ -76,9 +76,7 @@ After extracting the archive, the main contents include:
 
 ### 1.3. Prerequisites 
 
-Microsoft Visual Studio is mandatory for compiling the source code. Microsoft provides free editions of Visual Studio, including Visual Studio Community:
-
-- [Visual Studio downloads](https://visualstudio.microsoft.com/downloads/)
+Microsoft Visual Studio is mandatory for compiling the source code. Microsoft provides free editions of Visual Studio, including Visual Studio Community: [Visual Studio downloads](https://visualstudio.microsoft.com/downloads/)
 
 ### 1.4. Third-Party Dependencies
 
