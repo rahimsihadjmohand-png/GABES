@@ -39,46 +39,64 @@ h\. Bug fixes and corrections to numerical and computational issues.
 This version represents a substantial architectural and performance evolution of GABES while preserving its graphical workflow for three-dimensional elastostatic analysis.
 
 ## 1. DOWNLOAD AND INSTALLATION
-GABES is available as an open-source software project hosted on GitHub. The main repository can be accessed through the following link:
-https://github.com/rahimsihadjmohand-png/GABES
-The repository provides the latest source code, together with the latest binary release installer for users who prefer to run the software without compiling it.
+## Download and Installation
+
+GABES is open-source and available on GitHub:
+
+- [Source code](https://github.com/rahimsihadjmohand-png/GABES)
+- [Latest binary release](https://github.com/rahimsihadjmohand-png/GABES/releases/latest)
 
 ### 1.1. Downloading the Latest Official Release
-To facilitate immediate testing and practical use, official software releases are published with binary installers, allowing users to download, install, and run GABES without manually compiling the source code.
 
-To download the latest release, navigate to the GABES main repository page and click on Releases. This opens the releases page, where the available versions are listed. Select the latest release (e.g., GABES v2.0.1 – Setup) to access its dedicated release page.
+Official GABES releases include a Windows installer, so users can install and run GABES without compiling the source code.
 
-Alternatively, the latest release can be accessed directly from the main repository page. Under the Assets section, click on the installer (e.g., GABES v2.0.1 – Setup.exe) to download it.
+1. Open the [GABES repository](https://github.com/rahimsihadjmohand-png/GABES).
+2. Visit the [GABES Releases page](https://github.com/rahimsihadjmohand-png/GABES/releases) or download the [latest official release](https://github.com/rahimsihadjmohand-png/GABES/releases/latest).
+3. In the **Assets** section, download the Windows installer.
+4. Run the installer and follow the Windows installation wizard.
 
-Once the download is complete, run the installer and follow the instructions provided by the Windows installation wizard to complete the installation.
+> **About Windows SmartScreen:** GABES is currently unsigned because a code-signing certificate has not yet been acquired. This is a packaging limitation. To ensure authenticity, download GABES only from the official [GABES repository](https://github.com/rahimsihadjmohand-png/GABES), [Releases page](https://github.com/rahimsihadjmohand-png/GABES/releases), or [latest release](https://github.com/rahimsihadjmohand-png/GABES/releases/latest). If Windows Defender SmartScreen displays a warning, select **More info**, then **Run anyway** only after confirming that the installer came from the official GABES repository.
 
-The release page also provides the source code corresponding to that particular version. However, the repository may occasionally be updated without a new official release being published. Therefore, users wishing to obtain the most recent source code should download it directly from the repository's main page. 
+Source-code archives for each official release are also available on the release page. Repository updates may occur before a new release is published; users needing the newest source code can obtain it directly from the main repository page.
 
 ### 1.2. Downloading the Source Code
-To download the complete source code package, navigate to the Code tab on the GABES GitHub repository page. Click the green Code button to open the download menu, then select Download ZIP. The archive will be downloaded to the browser's default download directory.
 
-Alternatively, users with Git installed on Windows can clone the repository from the command line by opening a command prompt or terminal in the desired directory and executing the following command: git clone https://github.com/rahimsihadjmohand-png/GABES.git
+To download the GABES source code as a ZIP archive, visit the [GABES repository](https://github.com/rahimsihadjmohand-png/GABES), click **Code**, then select **Download ZIP**. Alternatively, if Git is installed, clone the repository by running:
 
-For most Windows users, downloading the ZIP archive is sufficient and more straightforward.
+```bash
+git clone https://github.com/rahimsihadjmohand-png/GABES.git
+```
 
-After extracting the downloaded archive, the resulting directory contains the following main components:
-a\. Examples\\ directory: Contains two sample models ready for execution, together with their associated three-dimensional mesh files.
+After extracting the archive, the main contents include:
 
-b\. GABES\\ directory: Contains the Visual Studio project files and the C++ source code of GABES.
+- `Examples/` — Sample models for a cantilever beam and a connecting lug, with their geometry and GABES files.
+- `GABES/` — GABES C++ source code, resources, and Visual Studio project files.
+- `H2Lib/` — H2Lib C source code and Visual Studio project files.
+- `doc/` — The User Guide. and GUI Command Activation Table.
+- `GABES.sln` — The main Visual Studio solution.
+- `Dependencies.props` and `Dependencies.props.example` — Dependency configuration files.
+- `Directory.Build.props` — Shared MSBuild configuration.
+- `.gitattributes` — Git configuration for the repository.
+- `LICENSE` — License terms.
+- `README.md` — Project overview and setup information.
 
-c\. H2Lib\\ directory: Contains the Visual Studio project files and the imported source code of the H2Lib library.
+### 1.3. Third-Party Dependencies
 
-d\. doc\\ directory: Contains the software User Guide.
+- **H2Lib:** Provides the H-matrix framework and related solvers. H2Lib is included in the repository as a separate Visual Studio project and integrated into the GABES solution. Its build output is pre-configured for use by GABES and does not need further user configuration.
 
-e\. .gitattributes: Contains Git configuration instructions used by the repository.
+- **DirectX 9.0 SDK (June 2010):** Provides functionality for the 3D environment. The SDK is available from [Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=6812).
 
-f\. GABES.sln: The main Visual Studio solution file.
+- **BLAS:** The latest GABES release was built with [OpenBLAS](https://github.com/OpenMathLib/OpenBLAS/releases/latest). Other BLAS implementations, such as Intel oneMKL, may be used, but the Visual Studio configuration and MSBuild paths in `Dependencies.props.example` are set up for OpenBLAS. Update those paths if using another implementation. GABES supports 64-bit builds only.
 
-g\. LICENSE: Specifies the license terms governing the use, modification, and distribution of GABES.
+- **Cairo:** Used to draw the H-matrix block partitions. The latest GABES release was built with [cairo-windows](https://github.com/preshing/cairo-windows/releases/latest). Other implementations, such as vcpkg Cairo, may be used, but the Visual Studio configuration and MSBuild paths in `Dependencies.props.example` are set up for cairo-windows. Update those paths if using another implementation.
 
-h\. README.md: Provides introductory information and setup instructions for the project.
+For details on these dependencies, see Chapter 2 of the [User Guide](https://github.com/rahimsihadjmohand-png/GABES/blob/main/doc/User_Guide.pdf).
 
-Further instructions regarding the configuration and compilation of the source code are provided in the software User's Guide.
+### 1.4. Configuring Library Paths
+
+After installing the third-party dependencies, configure their locations in `Dependencies.props`. Copy `Dependencies.props.example` to a new file named `Dependencies.props` and place it in the project root, alongside `GABES.sln`.
+
+Update the `DIRECTX_DIR`, `BLAS_DIR`, and `CAIRO_DIR` paths in `Dependencies.props` to match your installation locations. If the paths in the example file already match your setup, you can leave them unchanged.
 
 ## 2. FURTHER INFORMATION
 For detailed information concerning:
