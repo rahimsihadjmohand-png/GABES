@@ -8,12 +8,23 @@ Copyright © 2026 Rahim Si Hadj Mohand.
 
 **Address:** 10, Rue des Frères Oudek, Hassen Badi, El Harrach, 16200, Algiers, Algeria.
 
-# GABES – Graphical \& Accelerated Boundary Element Solver
-GABES (Graphical \& Accelerated Boundary Element Solver) is an open-source software application for the analysis of three-dimensional linear elastostatic problems in homogeneous, isotropic media using the collocation Boundary Element Method (BEM). The software employs hierarchical matrices (H-Matrices) to reduce the computational and memory requirements associated with the dense system matrices arising in conventional BEM formulations. In particular, GABES implements two dedicated on-request evaluation algorithms that avoid the explicit construction and storage of dense system matrices, supporting the H-Matrix approach and its underlying Adaptive Cross Approximation (ACA) low-rank construction. The software also incorporates specialized numerical procedures for the accurate evaluation of regular, nearly singular, and singular boundary integrals, including an adaptive integration scheme specifically developed for GABES.
+# GABES – Graphical & Accelerated Boundary Element Solver
 
-GABES runs exclusively on 64-bit Windows platforms and provides a graphical user interface with an integrated interactive 3D environment. Users can import three-dimensional surface meshes, define material properties and numerical parameters, assign boundary conditions interactively, and configure and execute simulations within a unified workflow. The software exclusively uses triangular surface meshes, allowing complex three-dimensional geometries to be represented through boundary discretization.
+**GABES** is an open-source application for three-dimensional linear elastostatic analysis of homogeneous, isotropic media using the collocation Boundary Element Method (BEM).
 
-GABES also provides integrated post-processing tools for visualizing and analyzing computed results. Displacements, stresses, and strains can be evaluated at boundary and interior points and visualized using color maps and deformed configurations. Numerical results can also be extracted as tabulated data and exported in CSV format for further analysis and reporting.
+GABES uses hierarchical matrices (H-matrices) and Adaptive Cross Approximation (ACA) to reduce the memory and computational cost of dense BEM systems. Two dedicated (on-the-fly) matrix and RHS vector evaluation algorithms avoid constructing and storing dense matrices explicitly, making large and geometrically complex simulations practical on conventional shared-memory workstations.
+
+The software provides specialized integration procedures for regular, nearly singular, and singular boundary integrals, including an adaptive integration scheme developed specifically for GABES. Selective nodal discontinuity discretization removes shared nodes only at sharp geometrical features, preserving accuracy while avoiding the excessive degrees of freedom associated with fully discontinuous meshes.
+
+GABES is available exclusively for 64-bit Windows systems and includes a graphical interface with an interactive 3D environment. It supports triangular surface meshes, allowing users to:
+
+- Import complex three-dimensional geometries
+- Define material properties and numerical parameters
+- Assign boundary conditions interactively
+- Configure and execute elastostatic simulations
+- Visualize and analyze boundary and interior results
+
+Integrated post-processing tools support color maps, deformed configurations, and evaluation of displacements, stresses, and strains. Results can be exported as CSV files for further analysis and reporting.
 
 ## RELEASE NOTES – GABES v2.0.1
 This release introduces a major update to GABES, featuring substantial improvements to the Boundary Element Method (BEM) solver and its underlying H-Matrix framework.
