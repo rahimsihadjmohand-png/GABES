@@ -2,15 +2,13 @@ Copyright © 2026 Rahim Si Hadj Mohand.
 
 # GABES – Graphical & Accelerated Boundary Element Solver
 
-GABES is an open-source scientific software application developed as part of Rahim Si Hadj Mohand's PhD research at the Laboratory of Green and Mechanical Development (LGMD), National Polytechnic School (ENP), Algiers, Algeria. It provides a graphical environment for analyzing three-dimensional linear elastostatic problems in homogeneous, isotropic media using the collocation Boundary Element Method (BEM).
+GABES is an open-source scientific software application developed as part of Rahim Si Hadj Mohand's PhD research at the Laboratory of Green and Mechanical Development (LGMD), National Polytechnic School (ENP), Algiers, Algeria.
+
+It provides a graphical environment for analyzing three-dimensional linear elastostatic problems in homogeneous, isotropic media using the collocation Boundary Element Method (BEM).
 
 The solver combines hierarchical matrices (H-matrices) with Adaptive Cross Approximation (ACA) to reduce the computational and memory costs of conventional dense BEM systems. Its on-the-fly evaluation algorithms compute matrix entries and right-hand-side vectors as needed, avoiding explicit assembly and storage of dense system matrices. Specialized procedures for regular, nearly singular, and singular boundary integrals—including an adaptive integration scheme developed for GABES—support accurate numerical evaluation. Selective nodal discontinuity at sharp geometrical features helps preserve accuracy without the substantial increase in degrees of freedom associated with fully discontinuous discretization. Together, these techniques make it practical to simulate larger 3D models with complex notches and geometrical features on conventional shared-memory workstations.
 
 Designed for 64-bit Windows, GABES supports triangular surface meshes and includes an interactive 3D interface for importing geometry, defining material and numerical parameters, assigning boundary conditions, and running simulations. Integrated post-processing tools visualize and evaluate displacements, stresses, and strains at boundary and interior points, with results available as color maps, deformed configurations, and CSV data for further analysis.
-
-**Laboratory:** Laboratory of Green and Mechanical Development (LGMD)  
-**Institution:** National Polytechnic School (ENP)  
-**Address:** 10, Rue des Frères Oudek, Hassen Badi, El Harrach, 16200, Algiers, Algeria.
 
 ## RELEASE NOTES – GABES v2.0.1
 This release introduces a major update to GABES, featuring substantial improvements to the Boundary Element Method (BEM) solver and its underlying H-Matrix framework.
@@ -142,4 +140,11 @@ The guidance and support provided by Pr. Yacine Belkacemi and Pr. Said Rechak (P
 ## 5. FEEDBACK AND CONTRIBUTIONS 
 Feedback from users and researchers is highly appreciated. Comments, constructive feedback, and critical suggestions regarding the software, its numerical methods, performance, and usability are warmly welcomed. Such contributions are valuable for identifying limitations, improving existing features, and guiding the future development of GABES.
 
-Readers are encouraged to share their observations, report issues, and propose improvements through the project's GitHub repository or by contacting the author directly at the following email address: rahim.si_hadj_mohand@g.enp.edu.dz.
+Readers are encouraged to share their observations, report issues, and propose improvements through the project's GitHub repository or by contacting the author directly 
+
+**Rahim Si Hadj Mohand** 
+**email** rahim.si_hadj_mohand@g.enp.edu.dz
+**Laboratory:** Laboratory of Green and Mechanical Development (LGMD)  
+**Institution:** National Polytechnic School (ENP)  
+**Address:** 10, Rue des Frères Oudek, Hassen Badi, El Harrach, 16200, Algiers, Algeria.
+
