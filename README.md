@@ -34,7 +34,6 @@ h\. Bug fixes and corrections to numerical and computational issues.
 This version represents a substantial architectural and performance evolution of GABES while preserving its graphical workflow for three-dimensional elastostatic analysis.
 
 ## 1. DOWNLOAD AND INSTALLATION
-## Download and Installation
 
 GABES is open-source and available on GitHub:
 
