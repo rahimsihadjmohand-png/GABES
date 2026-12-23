@@ -114,7 +114,9 @@ When compilation completes successfully, Visual Studio launches the application.
 > **Note:** Debug builds include symbols that facilitate development and debugging, but produce larger and generally slower executables. This can be particularly significant for scientific computing applications such as GABES. Use the Release configuration for the final executable intended for deployment. The official release, for example, was built using the Release configuration.
 
 ## 2. FURTHER INFORMATION
+
 For detailed information concerning:
+
 1\. Software installation and configuration;
 
 2\. Theoretical background and numerical formulations;
@@ -125,7 +127,7 @@ For detailed information concerning:
 
 5\. Step-by-step tutorials and demonstration examples;
 
-please refer to the GABES User Guide provided in the installation directory and included in the source code repository.
+please refer to the [User Guide](https://github.com/rahimsihadjmohand-png/GABES/blob/main/doc/User_Guide.pdf)..
 
 ## 3. LICENSE
 GABES is distributed under the GNU General Public License, version 3 (GPL-3.0).
@@ -143,8 +145,12 @@ Feedback from users and researchers is highly appreciated. Comments, constructiv
 Readers are encouraged to share their observations, report issues, and propose improvements through the project's GitHub repository or by contacting the author directly 
 
 **Rahim Si Hadj Mohand** 
+
 **email** rahim.si_hadj_mohand@g.enp.edu.dz
+
 **Laboratory:** Laboratory of Green and Mechanical Development (LGMD)  
+
 **Institution:** National Polytechnic School (ENP)  
+
 **Address:** 10, Rue des Frères Oudek, Hassen Badi, El Harrach, 16200, Algiers, Algeria.
 
