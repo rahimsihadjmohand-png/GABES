@@ -98,6 +98,26 @@ After installing the third-party dependencies, configure their locations in `Dep
 
 Update the `DIRECTX_DIR`, `BLAS_DIR`, and `CAIRO_DIR` paths in `Dependencies.props` to match your installation locations. If the paths in the example file already match your setup, you can leave them unchanged.
 
+### 1.5. Code Compilation
+
+Once all third-party dependencies have been installed and the project parameters configured, compile the code to produce a working executable. Before compiling GABES, first build the H2Lib library project in both Debug and Release configurations.
+
+H2Lib generally needs to be compiled only once, as its source code normally does not require modification. Users may, however, modify or further develop the library to explore and adapt the internal implementation of its H-Matrix algorithms. After H2Lib has been built successfully, users can modify or customize the GABES C++ source code and compile their own customized or forked version.
+
+#### Compiling H2Lib
+
+Select the required build configuration (Debug or Release) from the Visual Studio toolbar. In Solution Explorer, right-click the H2Lib project and select **Build**. Repeat this for both configurations.
+
+Alternatively, right-click H2Lib and select **Set as Startup Project**, then build the selected configuration using the **Build** command or toolbar button. Setting H2Lib as the Startup Project is not required for compilation, but may be useful when debugging the library.
+
+#### Compiling GABES
+
+After H2Lib has been built in both Debug and Release configurations, build the GABES project. Right-click GABES in Solution Explorer and select **Build**, or set GABES as the Startup Project and use the Visual Studio toolbar's **Build** button.
+
+When compilation completes successfully, Visual Studio launches the application. In Debug configuration, the debugger loads debugging symbols and monitors execution. It stops at breakpoints or runtime errors, helping developers trace execution, diagnose issues, and fix bugs.
+
+> **Note:** Debug builds include symbols that facilitate development and debugging, but produce larger and generally slower executables. This can be particularly significant for scientific computing applications such as GABES. Use the Release configuration for the final executable intended for deployment. The official release, for example, was built using the Release configuration.
+
 ## 2. FURTHER INFORMATION
 For detailed information concerning:
 1\. Software installation and configuration;
@@ -126,4 +146,3 @@ The guidance and support provided by Pr. Yacine Belkacemi and Pr. Said Rechak (P
 Feedback from users and researchers is highly appreciated. Comments, constructive feedback, and critical suggestions regarding the software, its numerical methods, performance, and usability are warmly welcomed. Such contributions are valuable for identifying limitations, improving existing features, and guiding the future development of GABES.
 
 Readers are encouraged to share their observations, report issues, and propose improvements through the project's GitHub repository or by contacting the author directly at the following email address: rahim.si_hadj_mohand@g.enp.edu.dz.
-
