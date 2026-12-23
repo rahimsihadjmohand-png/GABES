@@ -1,30 +1,16 @@
 Copyright © 2026 Rahim Si Hadj Mohand.
 
-**GABES:** is a scientific software application developed as part of Rahim Si Hadj Mohand's PhD research.
-
-**Laboratory:** Laboratory of Green and Mechanical Development (LGMD)
-
-**Institution:** National Polytechnic School (ENP)
-
-**Address:** 10, Rue des Frères Oudek, Hassen Badi, El Harrach, 16200, Algiers, Algeria.
-
 # GABES – Graphical & Accelerated Boundary Element Solver
 
-**GABES** is an open-source application for three-dimensional linear elastostatic analysis of homogeneous, isotropic media using the collocation Boundary Element Method (BEM).
+GABES is an open-source scientific software application developed as part of Rahim Si Hadj Mohand's PhD research at the Laboratory of Green and Mechanical Development (LGMD), National Polytechnic School (ENP), Algiers, Algeria. It provides a graphical environment for analyzing three-dimensional linear elastostatic problems in homogeneous, isotropic media using the collocation Boundary Element Method (BEM).
 
-GABES uses hierarchical matrices (H-matrices) and Adaptive Cross Approximation (ACA) to reduce the memory and computational cost of dense BEM systems. Two dedicated (on-the-fly) matrix and RHS vector evaluation algorithms avoid constructing and storing dense matrices explicitly, making large and geometrically complex simulations practical on conventional shared-memory workstations.
+The solver combines hierarchical matrices (H-matrices) with Adaptive Cross Approximation (ACA) to reduce the computational and memory costs of conventional dense BEM systems. Its on-the-fly evaluation algorithms compute matrix entries and right-hand-side vectors as needed, avoiding explicit assembly and storage of dense system matrices. Specialized procedures for regular, nearly singular, and singular boundary integrals—including an adaptive integration scheme developed for GABES—support accurate numerical evaluation. Selective nodal discontinuity at sharp geometrical features helps preserve accuracy without the substantial increase in degrees of freedom associated with fully discontinuous discretization.
 
-The software provides specialized integration procedures for regular, nearly singular, and singular boundary integrals, including an adaptive integration scheme developed specifically for GABES. Selective nodal discontinuity discretization removes shared nodes only at sharp geometrical features, preserving accuracy while avoiding the excessive degrees of freedom associated with fully discontinuous meshes.
+Designed for 64-bit Windows, GABES supports triangular surface meshes and includes an interactive 3D interface for importing geometry, defining material and numerical parameters, assigning boundary conditions, and running simulations. Integrated post-processing tools visualize and evaluate displacements, stresses, and strains at boundary and interior points, with results available as color maps, deformed configurations, and CSV data for further analysis.
 
-GABES is available exclusively for 64-bit Windows systems and includes a graphical interface with an interactive 3D environment. It supports triangular surface meshes, allowing users to:
-
-- Import complex three-dimensional geometries
-- Define material properties and numerical parameters
-- Assign boundary conditions interactively
-- Configure and execute elastostatic simulations
-- Visualize and analyze boundary and interior results
-
-Integrated post-processing tools support color maps, deformed configurations, and evaluation of displacements, stresses, and strains. Results can be exported as CSV files for further analysis and reporting.
+**Laboratory:** Laboratory of Green and Mechanical Development (LGMD)  
+**Institution:** National Polytechnic School (ENP)  
+**Address:** 10, Rue des Frères Oudek, Hassen Badi, El Harrach, 16200, Algiers, Algeria.
 
 ## RELEASE NOTES – GABES v2.0.1
 This release introduces a major update to GABES, featuring substantial improvements to the Boundary Element Method (BEM) solver and its underlying H-Matrix framework.
