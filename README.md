@@ -74,7 +74,13 @@ After extracting the archive, the main contents include:
 - `LICENSE` — License terms.
 - `README.md` — Project overview and setup information.
 
-### 1.3. Third-Party Dependencies
+### 1.3. Prerequisites 
+
+Microsoft Visual Studio is mandatory for compiling the source code. Microsoft provides free editions of Visual Studio, including Visual Studio Community:
+
+- [Visual Studio downloads](https://visualstudio.microsoft.com/downloads/)
+
+### 1.4. Third-Party Dependencies
 
 - **H2Lib:** Provides the H-matrix framework and related solvers. H2Lib is included in the repository as a separate Visual Studio project and integrated into the GABES solution. Its build output is pre-configured for use by GABES and does not need further user configuration.
 
@@ -86,13 +92,13 @@ After extracting the archive, the main contents include:
 
 For details on these dependencies, see Chapter 2 of the [User Guide](https://github.com/rahimsihadjmohand-png/GABES/blob/main/doc/User_Guide.pdf).
 
-### 1.4. Configuring Library Paths
+### 1.5. Configuring Library Paths
 
 After installing the third-party dependencies, configure their locations in `Dependencies.props`. Copy `Dependencies.props.example` to a new file named `Dependencies.props` and place it in the project root, alongside `GABES.sln`.
 
 Update the `DIRECTX_DIR`, `BLAS_DIR`, and `CAIRO_DIR` paths in `Dependencies.props` to match your installation locations. If the paths in the example file already match your setup, you can leave them unchanged.
 
-### 1.5. Code Compilation
+### 1.6. Code Compilation
 
 Once all third-party dependencies have been installed and the project parameters configured, compile the code to produce a working executable. Before compiling GABES, first build the H2Lib library project in both Debug and Release configurations.
 
