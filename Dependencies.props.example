@@ -4,9 +4,9 @@
   <PropertyGroup Label="UserMacros">
 
     <!-- Dependency installation directories -->
-    <DIRECTX_DIR>C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)</DIRECTX_DIR>
-    <BLAS_DIR>C:\Program Files\OpenBLAS-0.3.34-x64</BLAS_DIR>
-    <CAIRO_DIR>C:\Program Files\cairo-windows-1.17.2</CAIRO_DIR>    
+    <DIRECTX_DIR>     C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)    </DIRECTX_DIR>
+    <BLAS_DIR>        C:\Program Files\OpenBLAS-0.3.34-x64                        </BLAS_DIR>
+    <CAIRO_DIR>       C:\Program Files\cairo-windows-1.17.2                       </CAIRO_DIR>    
 
   </PropertyGroup>
 
