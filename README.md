@@ -136,12 +136,12 @@ For detailed information concerning:
 
 5\. Step-by-step tutorials and demonstration examples;
 
-please refer to the [User Guide](https://github.com/rahimsihadjmohand-png/GABES/blob/main/doc/User_Guide.pdf)..
+please refer to the [User's Guide](https://github.com/rahimsihadjmohand-png/GABES/blob/main/doc/User_Guide.pdf).
 
 ## 3. LICENSE
 GABES is distributed under the GNU General Public License, version 3 (GPL-3.0).
 
-The complete license text is provided in the [LICENSE]{https://github.com/rahimsihadjmohand-png/GABES/blob/main/LICENSE} file.
+The complete license text is provided in the [LICENSE](https://github.com/rahimsihadjmohand-png/GABES/blob/main/LICENSE) file.
 
 ## 4. ACKNOWLEDGEMENTS
 The support provided by the Directorate-General for Scientific Research and Technological Development (DG-RSDT) of the Algerian government through a research grant is gratefully acknowledged. The Laboratory of Green and Mechanical Development (LGMD) at the National Polytechnic School (ENP) is also gratefully acknowledged for providing the resources and research environment that contributed to the development of GABES.
