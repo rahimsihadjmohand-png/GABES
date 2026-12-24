@@ -80,10 +80,6 @@ Microsoft Visual Studio is mandatory for compiling the source code. Microsoft pr
 
 During Visual Studio installation, in **Visual Studio Installer** select the **Desktop development with C++** workload and enable MFC support for C++ (In **Installation Details** panel, under the **Desktop Development with C++** check the MFC component for the installed platform toolset). MFC is not enabled by default, and should be explicitly enabled by the user.
 
-The project is currently configured for Visual Studio 2022 and uses the Platform Toolset `v143`. Before building the project with another Visual Studio version, change the Platform Toolset in Visual Studio to match the toolset installed with that version. For example, if you are using Visual Studio 2026, change the Platform Toolset to `v145`.
-
-To change it, open **View > Solution Explorer**, right-click the **GABES** project, and select **Properties**. In the Properties dialog, set **Configuration** to **All Configurations** and **Platform** to **x64**, then select **Configuration Properties > General** and choose the installed toolset from **Platform Toolset**. Repeat these steps for the **H2Lib** project. Using **All Configurations** applies the setting to both Debug and Release.
-
 ### 1.4. Third-Party Dependencies
 
 - **H2Lib:** Provides the H-matrix framework and related solvers. H2Lib is included in the repository as a separate Visual Studio project and integrated into the GABES solution. Its build output is pre-configured for use by GABES and does not need further user configuration.
@@ -103,6 +99,10 @@ After installing the third-party dependencies, configure their locations in `Dep
 Update the `DIRECTX_DIR`, `BLAS_DIR`, and `CAIRO_DIR` paths in `Dependencies.props` to match your installation locations. If the paths in the example file already match your setup, you can leave them unchanged.
 
 ### 1.6. Code Compilation
+
+To view the code in Visual Studio, open the solution file `GABES.sln`. The provided GABES solution is configured for Visual Studio 2022 and uses the Platform Toolset `v143`. Before building the project with another Visual Studio version, change the Platform Toolset in Visual Studio to match the toolset installed with that version. For example, if you are using Visual Studio 2026, change the Platform Toolset to `v145`.
+
+To change it, open **View > Solution Explorer**, right-click the **GABES** project, and select **Properties**. In the Properties dialog, set **Configuration** to **All Configurations** and **Platform** to **x64**, then select **Configuration Properties > General** and choose the installed toolset from **Platform Toolset**. Repeat these steps for the **H2Lib** project. Using **All Configurations** applies the setting to both Debug and Release.
 
 Once all third-party dependencies have been installed and the project parameters configured, compile the code to produce a working executable. Before compiling GABES, first build the H2Lib library project in both Debug and Release configurations.
 
