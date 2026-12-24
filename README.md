@@ -78,6 +78,8 @@ After extracting the archive, the main contents include:
 
 Microsoft Visual Studio is mandatory for compiling the source code. Microsoft provides free editions of Visual Studio, including Visual Studio Community: [Visual Studio downloads](https://visualstudio.microsoft.com/downloads/)
 
+During Visual Studio installation, select the **Desktop development with C++** workload and enable MFC support for C++ (for example, the MFC component for the installed platform toolset). MFC is not enabled by default.
+
 The project is currently configured for Visual Studio 2022 and uses the Platform Toolset `v143`. Before building the project with another Visual Studio version, change the Platform Toolset in Visual Studio to match the toolset installed with that version. For example, if you are using Visual Studio 2026, change the Platform Toolset to `v145`.
 
 To change it, open **View > Solution Explorer**, right-click the **GABES** project, and select **Properties**. In the Properties dialog, set **Configuration** to **All Configurations** and **Platform** to **x64**, then select **Configuration Properties > General** and choose the installed toolset from **Platform Toolset**. Repeat these steps for the **H2Lib** project. Using **All Configurations** applies the setting to both Debug and Release.
