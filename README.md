@@ -18,7 +18,7 @@ The main changes include:
 
 a. Replacement of the previous AHMED-based H-Matrix implementation with H2Lib;
 
-b. Improved memory efficiency through compressed H-Matrix representations and on-request evaluation of BEM matrix entries, avoiding the assembly and storage of dense system matrices;
+b. Improved memory efficiency through compressed H-Matrix representations and the evaluation of BEM matrix entries and right-hand-side vector components on-the-fly, avoiding the assembly and storage of dense system matrices;
 
 c. Improvements to ACA-based H-Matrix compression;
 
@@ -43,14 +43,15 @@ GABES is open-source and available on GitHub:
 
 ### 1.1. Downloading the Latest Official Release
 
-Official GABES releases include a Windows installer, so users can install and run GABES without compiling the source code.
+Official GABES releases include a Windows installer and a portable release, so users can install and run GABES without compiling the source code.
 
 1. Open the [GABES repository](https://github.com/rahimsihadjmohand-png/GABES).
 2. Visit the [GABES Releases page](https://github.com/rahimsihadjmohand-png/GABES/releases) or download the [latest official release](https://github.com/rahimsihadjmohand-png/GABES/releases/latest).
-3. In the **Assets** section, download the Windows installer.
-4. Run the installer and follow the Windows installation wizard.
+3. Under **Assets**, download either the Windows installer or the portable release ZIP file.
+4. If using the installer, follow the Windows installation wizard.
+5. If using the portable package, extract the ZIP file to the desired directory. The executable is located in the `bin` directory, from which a desktop shortcut can be created.
 
-> \\\\\\\*\\\\\\\*About Windows SmartScreen:\\\\\\\*\\\\\\\* GABES is currently unsigned because a code-signing certificate has not yet been acquired. This is a packaging limitation. To ensure authenticity, download GABES only from the official \\\\\\\[GABES repository](https://github.com/rahimsihadjmohand-png/GABES), \\\\\\\[Releases page](https://github.com/rahimsihadjmohand-png/GABES/releases), or \\\\\\\[latest release](https://github.com/rahimsihadjmohand-png/GABES/releases/latest). If Windows Defender SmartScreen displays a warning, select \\\\\\\*\\\\\\\*More info\\\\\\\*\\\\\\\*, then \\\\\\\*\\\\\\\*Run anyway\\\\\\\*\\\\\\\* only after confirming that the installer came from the official GABES repository.
+> **About Windows SmartScreen:** GABES is currently unsigned because a code-signing certificate has not yet been acquired. Consequently, Windows SmartScreen may display a warning when launching the installer or executable. To ensure authenticity, download GABES only from the official GABES repository. If a SmartScreen warning appears, select **More info**, then **Run anyway**.
 
 Source-code archives for each official release are also available on the release page. Repository updates may occur before a new release is published; users needing the newest source code can obtain it directly from the main repository page.
 
@@ -94,13 +95,13 @@ For details on these dependencies, see Chapter 2 of the [User Guide](https://git
 
 After installing the third-party dependencies, configure their locations in `Dependencies.props`. Copy `Dependencies.props.example` to a new file named `Dependencies.props` and place it in the project root, alongside `GABES.sln`.
 
-Update the `DIRECTX\\\\\\\_DIR`, `BLAS\\\\\\\_DIR`, and `CAIRO\\\\\\\_DIR` paths in `Dependencies.props` to match your installation locations. If the paths in the example file already match your setup, you can leave them unchanged.
+Update the `DIRECTX_DIR`, `BLAS_DIR`, and `CAIRO_DIR` paths in `Dependencies.props` to match your installation locations. If the paths in the example file already match your setup, you can leave them unchanged.
 
 ### 1.6. Code Compilation
 
-To view the code in Visual Studio, open the solution file `GABES.sln`. The provided GABES solution is configured for Visual Studio 2022 and uses the Platform Toolset `v143`. Before building the project with another Visual Studio version, change the Platform Toolset in Visual Studio to match the toolset installed with that version. For example, if you are using Visual Studio 2026, change the Platform Toolset to `v145`.
+To view the code in Visual Studio, open the solution file `GABES.sln`. The provided GABES solution is configured for Visual Studio 2022 and uses the Platform Toolset `v143`. Before building the project with another Visual Studio version, change the Platform Toolset to match the installed toolset. For example, if you are using Visual Studio 2026, change the Platform Toolset to `v145`.
 
-To change it, open **View > Solution Explorer**, right-click the **GABES** project, and select **Properties**. In the Properties dialog, set **Configuration** to **All Configurations** and **Platform** to **x64**, then select **Configuration Properties > General** and choose the installed toolset from **Platform Toolset**. Repeat these steps for the **H2Lib** project. Using **All Configurations** applies the setting to both Debug and Release.
+To change it, open **View > Solution Explorer**, right-click the **GABES** project, and select **Properties**. In the Properties dialog, set **Configuration** to **All Configurations**, then select **Configuration Properties > General** and choose the installed toolset from **Platform Toolset**. Repeat these steps for the **H2Lib** project. Using **All Configurations** applies the setting to **Debug**, **Release** and **Static Release** configurations.
 
 Once all third-party dependencies have been installed and the project parameters configured, compile the code to produce a working executable. Before compiling GABES, first build the H2Lib library project in both Debug and Release configurations.
 
@@ -108,23 +109,21 @@ H2Lib generally needs to be compiled only once, as its source code normally does
 
 #### Compiling H2Lib
 
-Select the required build configuration (Debug or Release) from the Visual Studio toolbar. In Solution Explorer, right-click the H2Lib project and select **Build**. Repeat this for both configurations.
+Select the required build configuration (Debug, Release, Static Release) from the Visual Studio toolbar. In Solution Explorer, right-click the H2Lib project and select **Build**. Repeat this for all configurations.
 
 Alternatively, right-click H2Lib and select **Set as Startup Project**, then build the selected configuration using the **Build** command or toolbar button. Setting H2Lib as the Startup Project is not required for compilation, but may be useful when debugging the library.
 
 #### Compiling GABES
 
-After H2Lib has been built in both Debug and Release configurations, build the GABES project. Right-click GABES in Solution Explorer and select **Build**, or set GABES as the Startup Project and use the Visual Studio toolbar's **Build** button.
+After H2Lib has been built in all configurations, build the GABES project. Right-click GABES in Solution Explorer and select **Build**, or set GABES as the Startup Project and use the Visual Studio toolbar's **Build** button.
 
 When compilation completes successfully, Visual Studio launches the application. In Debug configuration, the debugger loads debugging symbols and monitors execution. It stops at breakpoints or runtime errors, helping developers trace execution, diagnose issues, and fix bugs.
 
-> \\\\\\\*\\\\\\\*Note:\\\\\\\*\\\\\\\* Debug builds include symbols that facilitate development and debugging, but produce larger and generally slower executables. This can be particularly significant for scientific computing applications such as GABES. Use the Release configuration for the final executable intended for deployment. The official release, for example, was built using the Release configuration.
+> **Note:** Debug builds include symbols that facilitate development and debugging, but produce larger and generally slower executables. The performance drop can be particularly significant for a scientific computing applications such as GABES. Use the Release configuration for the final executable intended for deployment. The official installer release and the portable release, for example, were built using the Release and Static Release configurations, respectively. 
 
 #### Static Release Configuration
 
-The solution also provides a **Static Release** configuration for x64 builds. This configuration links the Microsoft Foundation Classes (MFC) and the C/C++ runtime libraries statically, reducing the need for separately installed Microsoft runtime DLLs. Build both H2Lib and GABES using this configuration to ensure consistent runtime-library settings. Static linking does not remove every DLL dependency: third-party libraries and system components, such as OpenBLAS, Cairo, and DirectX, may still be loaded dynamically. Nevertheless, Static Release reduces external runtime requirements and can simplify the preparation of portable GABES releases.
-
-
+The solution also provides a **Static Release** configuration. This configuration links the Microsoft Foundation Classes (MFC) and the C/C++ runtime libraries statically, reducing the need for separately installed Microsoft runtime DLLs. Build both H2Lib and GABES using this configuration to ensure consistent runtime-library settings. Static linking does not remove every DLL dependency: third-party libraries and system components, such as OpenBLAS, Cairo, and DirectX, may still be loaded dynamically. Nevertheless, Static Release reduces external runtime requirements and can simplify the preparation of portable GABES releases.
 
 ## 2\. FURTHER INFORMATION
 
