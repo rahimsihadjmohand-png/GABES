@@ -10,29 +10,37 @@ The solver combines hierarchical matrices (H-matrices) with Adaptive Cross Appro
 
 Designed for 64-bit Windows, GABES supports triangular surface meshes and includes an interactive 3D interface for importing geometry, defining material and numerical parameters, assigning boundary conditions, and running simulations. Integrated post-processing tools visualize and evaluate displacements, stresses, and strains at boundary and interior points, with results available as color maps, deformed configurations, and CSV data for further analysis.
 
-## RELEASE NOTES – GABES v2.0.1
+## RELEASE NOTES – GABES v2.0.2
 
-This release introduces a major update to GABES, featuring substantial improvements to the Boundary Element Method (BEM) solver and its underlying H-Matrix framework.
+This release introduces a major update to GABES, bringing substantial improvements to the Boundary Element Method (BEM) solver, the underlying H-matrix framework and numerical parameter configuration, third-party dependencies, and project configuration. The main changes include:
 
-The main changes include:
+1\. Replaced the previous AHMED-based H-matrix implementation with H2Lib;
 
-a. Replacement of the previous AHMED-based H-Matrix implementation with H2Lib;
+2\. Replaced Intel oneMKL BLAS with OpenBLAS;
 
-b. Improved memory efficiency through compressed H-Matrix representations and the evaluation of BEM matrix entries and right-hand-side vector components on-the-fly, avoiding the assembly and storage of dense system matrices;
+3\. Replaced the vcpkg-based Cairo dependency with cairo-windows;
 
-c. Improvements to ACA-based H-Matrix compression;
+4\. Improved memory efficiency through compressed H-Matrix representations;
 
-d. Support for H-Matrix-based direct and iterative solvers, including H-LU and GMRES;
+5\. Improved ACA-based H-Matrix compression;
 
-e. Integration of H-LU-based preconditioning to improve iterative solver performance;
+6\. Evaluation of matrix coefficients and right-hand-side vector components on-the-fly, avoiding the assembly and storage of dense system matrices;
 
-f. Improved configuration options for numerical integration, H-Matrix construction, and solver parameters;
+7\. Support for H-Matrix-based direct and iterative solvers, including H-LU and GMRES;
 
-g. Graphical user interface improvements and refinements;
+8\. Integration of controlled H-LU preconditioning to improve iterative solver performance;
 
-h. Bug fixes and corrections to numerical and computational issues.
+9\. Better configuration for integration, H-Matrix and solver parameters;
 
-This version represents a substantial architectural and performance evolution of GABES while preserving its graphical workflow for three-dimensional elastostatic analysis.
+10\. Graphical user-interface improvements and refinements;
+
+11\. Bug fixes and corrections to computational errors.
+
+12\. Improved project configuration through centralized MSBuild property files (.props), simplifying the configuration of external library paths.
+
+
+
+
 
 ## 1\. DOWNLOAD AND INSTALLATION
 
@@ -53,7 +61,7 @@ Official GABES releases include a Windows installer and a portable release, so u
 
 Official releases are built with Intel oneMKL. Users of these releases do not need to install oneMKL or OpenBLAS.
 
-> \*\*About Windows SmartScreen:\*\* GABES is currently unsigned because a code-signing certificate has not yet been acquired. Consequently, Windows SmartScreen may display a warning when launching the installer or executable. To ensure authenticity, download GABES only from the official GABES repository. If a SmartScreen warning appears, select \*\*More info\*\*, then \*\*Run anyway\*\*.
+> \\\*\\\*About Windows SmartScreen:\\\*\\\* GABES is currently unsigned because a code-signing certificate has not yet been acquired. Consequently, Windows SmartScreen may display a warning when launching the installer or executable. To ensure authenticity, download GABES only from the official GABES repository. If a SmartScreen warning appears, select \\\*\\\*More info\\\*\\\*, then \\\*\\\*Run anyway\\\*\\\*.
 
 Source-code archives for each official release are also available on the release page. Repository updates may occur before a new release is published; users needing the newest source code can obtain it directly from the main repository page.
 
@@ -110,11 +118,11 @@ Update the following paths in `Dependencies.props` to match your installation lo
 
 |Path|Library|Required for|
 |-|-|-|
-|`DIRECTX\_DIR`|DirectX SDK (June 2010)|All configurations|
-|`CAIRO\_DIR`|cairo-windows|All configurations|
-|`BLAS\_DIR`|OpenBLAS|Debug, Release, Static Release|
-|`MKL\_DIR`|Intel oneMKL|MKL Release, MKL Static Release|
-|`INTEL\_OMP\_DIR`|Intel OpenMP runtime (in the `compiler` folder of Intel oneAPI)|MKL Release, MKL Static Release|
+|`DIRECTX\\\_DIR`|DirectX SDK (June 2010)|All configurations|
+|`CAIRO\\\_DIR`|cairo-windows|All configurations|
+|`BLAS\\\_DIR`|OpenBLAS|Debug, Release, Static Release|
+|`MKL\\\_DIR`|Intel oneMKL|MKL Release, MKL Static Release|
+|`INTEL\\\_OMP\\\_DIR`|Intel OpenMP runtime (in the `compiler` folder of Intel oneAPI)|MKL Release, MKL Static Release|
 
 ### 1.6. Code Compilation
 
@@ -148,17 +156,17 @@ After H2Lib has been built, build the GABES project in the same configuration. R
 
 To run GABES from Visual Studio, set it as the Startup Project and select **Debug > Start Debugging** (F5). In Debug configuration, the debugger loads debugging symbols and monitors execution. It stops at breakpoints or runtime errors, helping developers trace execution, diagnose issues, and fix bugs.
 
-> \*\*Note:\*\* Debug builds include symbols that facilitate development and debugging, but produce larger and generally slower executables. The performance drop can be particularly significant for a scientific computing application such as GABES. Use one of the Release configurations for the final executable intended for deployment. 
+> \\\*\\\*Note:\\\*\\\* Debug builds include symbols that facilitate development and debugging, but produce larger and generally slower executables. The performance drop can be particularly significant for a scientific computing application such as GABES. Use one of the Release configurations for the final executable intended for deployment. 
 
 #### Static Release Configurations
 
 The **Static Release** and **MKL Static Release** configurations link the Microsoft Foundation Classes (MFC) and the C/C++ runtime libraries statically, reducing the need for separately installed Microsoft runtime DLLs. Build both H2Lib and GABES using the same configuration to ensure consistent runtime-library settings.
 
-Static linking does not remove every DLL dependency. Cairo and D3DX9 (`D3DX9\_43.dll`) are still loaded dynamically, as is OpenBLAS in **Static Release**. The OpenMP runtime also remains a DLL: `vcomp140.dll` (Microsoft) with OpenBLAS, or `libiomp5md.dll` (Intel) with oneMKL.
+Static linking does not remove every DLL dependency. Cairo and D3DX9 (`D3DX9\\\_43.dll`) are still loaded dynamically, as is OpenBLAS in **Static Release**. The OpenMP runtime also remains a DLL: `vcomp140.dll` (Microsoft) with OpenBLAS, or `libiomp5md.dll` (Intel) with oneMKL.
 
 #### Intel oneMKL Configurations
 
-In **MKL Release** and **MKL Static Release**, oneMKL itself is linked statically, so no `mkl\_\*.dll` file is required at run time. The libraries are listed explicitly in the project settings. Leave the **Use oneMKL** property of the Intel Visual Studio integration set to **No**, and do not enable the 64-bit integer (ILP64) interface.
+In **MKL Release** and **MKL Static Release**, oneMKL itself is linked statically, so no `mkl\\\_\\\*.dll` file is required at run time. The libraries are listed explicitly in the project settings. Leave the **Use oneMKL** property of the Intel Visual Studio integration set to **No**, and do not enable the 64-bit integer (ILP64) interface.
 
 These configurations use the Intel OpenMP runtime instead of the Microsoft one, so `vcomp.lib` is excluded in the linker settings. Loading both runtimes in the same program should be avoided.
 
