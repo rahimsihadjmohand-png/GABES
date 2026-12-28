@@ -1162,10 +1162,10 @@ assemble_cc_near_bem3d(const uint * ridx, const uint * cidx, pcbem3d bem,
   longindex ld = N->ld;
 
 #ifdef USE_OPENMP
-  int s;  /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
+  int s;  /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
 #pragma omp parallel if(!omp_in_parallel() && cols >= 256) num_threads(1 << max_pardepth)
   {
-#else  /*RAHIM Added this clause*/
+#else  /*[Rahim Si Hadj Mohand] Added this clause*/
   uint s
 #endif
     const real *A_t, *B_t, *C_t, *A_s, *B_s, *C_s, *nx, *ny;
@@ -1175,7 +1175,7 @@ assemble_cc_near_bem3d(const uint * ridx, const uint * cidx, pcbem3d bem,
     real      Ax, Bx, Cx, Ay, By, Cy, tx, sx, ty, sy, x[3], y[3], factor,
       factor2, base;
     field     sum;
-	/*RAHIM Commented out s, */
+	/*[Rahim Si Hadj Mohand] Commented out s, */
     uint      q, nq, vnq, ss, tt, /*s,*/ t;
 
 #ifdef USE_OPENMP
@@ -1454,10 +1454,10 @@ assemble_cc_far_bem3d(const uint * ridx, const uint * cidx, pcbem3d bem,
   longindex ld = N->ld;
 
 #ifdef USE_OPENMP
-  int s;  /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
+  int s;  /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
 #pragma omp parallel if(!omp_in_parallel() && cols >= 256) num_threads(1 << max_pardepth)
   {
-#else  /*RAHIM Added this clause*/
+#else  /*[Rahim Si Hadj Mohand] Added this clause*/
   uint s
 #endif
     const real *A_t, *B_t, *C_t, *A_s, *B_s, *C_s, *nx, *ny;
@@ -1466,7 +1466,7 @@ assemble_cc_far_bem3d(const uint * ridx, const uint * cidx, pcbem3d bem,
     real      Ax, Bx, Cx, Ay, By, Cy, tx, sx, ty, sy, x[3], y[3], factor,
       factor2;
     field     sum;
-	/*RAHIM Commented out s, */
+	/*[Rahim Si Hadj Mohand] Commented out s, */
     uint      q, nq, vnq, ss, tt, /*s,*/ t;
 
     xq = bem->sq->x_dist;

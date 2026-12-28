@@ -9,6 +9,15 @@
 // Copyright (C) Microsoft Corporation
 // All rights reserved.
 
+
+
+// Modifications and additions for GABES:
+// Copyright (C) 2026 Rahim Si Hadj Mohand
+// These modifications and additions are licensed under the GNU General
+// Public License, version 3. See the LICENSE file for details.
+// SPDX-License-Identifier: GPL-3.0-only
+
+
 // GABESDoc.cpp : implementation of the CGABESDoc class
 //
 

@@ -426,8 +426,8 @@ iterate_parallel_clusterbasis(pcclusterbasis cb, uint cbname,
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris workaround */
 #endif
-  /*uint      i;*/ /*RAHIM COMMENTED THIS OUT*/
-  int i;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
+  /*uint      i;*/ /*[Rahim Si Hadj Mohand] COMMENTED THIS OUT*/
+  int i;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
 
   if (pre)
     pre(cb, cbname, data);
@@ -581,11 +581,11 @@ forward_parallel_clusterbasis_avector(pcclusterbasis cb, pcavector x,
   pavector *xt1, xc, xp;
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris workaround */
-  int i;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
-#else                       /*RAHIM Added this clause*/
+  int i;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
+#else                       /*[Rahim Si Hadj Mohand] Added this clause*/
   uint      i;
 #endif
-  /*RAHIM Commented out i*/
+  /*[Rahim Si Hadj Mohand] Commented out i*/
   uint      /*i,*/ xtoff;  
 
 
@@ -810,11 +810,11 @@ backward_parallel_clusterbasis_avector(pcclusterbasis cb, pavector yt,
   pavector *yt1, yc, yp;
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris workaround */
-  int i;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
-#else                       /*RAHIM Added this clause*/
+  int i;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
+#else                       /*[Rahim Si Hadj Mohand] Added this clause*/
   uint      i;
 #endif
-  /*RAHIM Commented out i,*/
+  /*[Rahim Si Hadj Mohand] Commented out i,*/
   uint     /* i,*/ ytoff;
 
   assert(yt->dim == cb->ktree);
@@ -1110,11 +1110,11 @@ compress_parallel_clusterbasis_amatrix(pcclusterbasis cb, pcamatrix Xp,
   pamatrix *Xp1, *Xt1, *Xr1, Xc;
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris workaround */
-  int i;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
-#else                       /*RAHIM Added this clause*/
+  int i;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
+#else                       /*[Rahim Si Hadj Mohand] Added this clause*/
   uint      i;
 #endif
-  /*RAHIM Commented out i,*/
+  /*[Rahim Si Hadj Mohand] Commented out i,*/
   uint      /*i,*/ xoff;
 
   assert(Xp->rows >= cb->t->size);

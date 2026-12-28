@@ -146,7 +146,7 @@ build_regular_dd_cluster(pclustergeometry cg, uint size, uint * idx, uint clf,
 			 uint * flag)
 {
 
-  pcluster  c = NULL; /*RAHIM Added = NULL*/
+  pcluster  c = NULL; /*[Rahim Si Hadj Mohand] Added = NULL*/
   uint      i, j, newd, tmp, tmp2;
   uint      size0, size1, size2;	/*sizes of sons */
   real      a, b, m;		/*left, right and midpoint of the bounding box in direction direction */
@@ -498,7 +498,7 @@ pcluster
 build_adaptive_dd_cluster(pclustergeometry cg, uint size, uint * idx,
 			  uint clf, psparsematrix sp, uint dim, uint * flag)
 {
-  pcluster  c = NULL;  /*RAHIM Added = NULL*/
+  pcluster  c = NULL;  /*[Rahim Si Hadj Mohand] Added = NULL*/
 
   uint      i, j, direction, tmp;
   bool      inter;

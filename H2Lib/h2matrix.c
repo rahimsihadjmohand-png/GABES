@@ -577,11 +577,11 @@ iterate_h2matrix(ph2matrix G, uint mname, uint rname, uint cname,
   uint      mname1, rname1, cname1;
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris cc requires an lvalue */
-  int j;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
-#else                       /*RAHIM Added this clause*/
+  int j;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
+#else                       /*[Rahim Si Hadj Mohand] Added this clause*/
   uint j;
 #endif
-  /*RAHIM Commented out j,*/
+  /*[Rahim Si Hadj Mohand] Commented out j,*/
   uint      i/*, j*/, k, l;
 
   /* Call a priori callback function */
@@ -824,12 +824,12 @@ iterate_rowlist(pccluster rc, uint rname, ph2matrixlist hl,
   uint     *rnames;
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris workaround */
-  int i , j;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
-#else                       /*RAHIM Added this clause*/
+  int i , j;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
+#else                       /*[Rahim Si Hadj Mohand] Added this clause*/
   uint      i , j;
 #endif
  
- /* uint      i, j;*/ /*RAHIM Commented out this */
+ /* uint      i, j;*/ /*[Rahim Si Hadj Mohand] Commented out this */
 
   /* Quick exit */
   if (hl == 0)
@@ -989,11 +989,11 @@ iterate_collist(pccluster cc, uint cname, ph2matrixlist hl,
   uint     *cnames;
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris workaround */
-  int j;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
-#else                       /*RAHIM Added this clause*/
+  int j;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
+#else                       /*[Rahim Si Hadj Mohand] Added this clause*/
   uint j;
 #endif
-  /*RAHIM Commented out , j*/
+  /*[Rahim Si Hadj Mohand] Commented out , j*/
   uint      i/*, j*/;
 
   /* Quick exit */

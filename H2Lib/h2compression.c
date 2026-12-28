@@ -2377,11 +2377,11 @@ unify_parallel_clusterbasis(pccluster t, ptruncblock tb,
   uint      sons, n, nw, m;
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris workaround */
-  int i;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
-#else                       /*RAHIM Added this clause*/
+  int i;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
+#else                       /*[Rahim Si Hadj Mohand] Added this clause*/
   uint      i;
 #endif
-  /*RAHIM Commented out i,*/
+  /*[Rahim Si Hadj Mohand] Commented out i,*/
   uint      pardepth1;
   uint      /*i,*/ roff, coff, coffw, k, kw;
 

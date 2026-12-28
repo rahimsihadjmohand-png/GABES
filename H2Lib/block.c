@@ -876,8 +876,8 @@ iterate_rowlist(pccluster rc, uint rname, pblockentry pb,
   uint     *rnames;
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris workaround */
-  int i, j;                  /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
-#else                       /*RAHIM Added this clause*/
+  int i, j;                  /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
+#else                       /*[Rahim Si Hadj Mohand] Added this clause*/
   uint      i, j;
 #endif
   
@@ -1034,11 +1034,11 @@ iterate_collist(pccluster cc, uint cname, pblockentry pb,
   uint     *cnames;
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris workaround */
-  int j;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
-#else                       /*RAHIM Added this clause*/
+  int j;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
+#else                       /*[Rahim Si Hadj Mohand] Added this clause*/
   uint j;
 #endif
-  /*RAHIM Commented out , j*/
+  /*[Rahim Si Hadj Mohand] Commented out , j*/
   uint      i/*, j*/;
 
   /* Quick exit */

@@ -1,3 +1,25 @@
+// GABES: Graphical & Accelerated Boundary Element Solver
+// Copyright (C) 2026 Rahim Si Hadj Mohand
+//
+// This file is part of GABES.
+//
+// GABES is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, version 3 of the License.
+//
+// GABES is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with GABES. If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: GPL-3.0-only
+
+
+
+
 #pragma once
 #include "Vertex.h"
 
@@ -19,9 +41,9 @@ namespace BEM_3D
 	enum INTEG_RULE
 	{
 		_001_PT,   // 01 point  - 01 triangle       //////////////////////////////////////////////////////////
-		_003_PT,   // 03 points - 01 triangle       // these 04 simple rules without splitting are just     //
-		_004_PT,   // 04 points - 01 triangle ====> // included for convenience purposes they are generally //
-		_007_PT,   // 07 points - 01 triangle       // non accurate in real BEM problems                    //
+		_003_PT,   // 03 points - 01 triangle       //                                                      //
+		_004_PT,   // 04 points - 01 triangle ====> // these 05 rules are the original Hammer-Cowper rules  //
+		_007_PT,   // 07 points - 01 triangle       //                                                      //
 		_013_PT,   // 13 points - 01 triangle       //////////////////////////////////////////////////////////
 
 		_028_PT,   // 28 points - 04 triangles      

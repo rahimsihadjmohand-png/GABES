@@ -272,13 +272,14 @@ decomp_partialaca_rkmatrix(matrixentry_t entry, void *data,
       }
     }
 
-    /*RAHIM CODE*/
+    /*[Rahim Si Hadj Mohand] CODE ________________________*/
     if (bb[j_k + k * cols] == 0.0)
     {
         uninit_amatrix(&A_k);
         uninit_amatrix(&B_k);
         break;
     }
+    
 
     Aij = 1.0 / bb[j_k + k * cols];
     for (i = 0; i < rows; ++i) {

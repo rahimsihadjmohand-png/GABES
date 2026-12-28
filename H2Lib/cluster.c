@@ -828,8 +828,8 @@ iterate_cluster(pccluster t, uint tname,
 		void *data)
 {
   uint      tname1;
-  /*uint      i;*/ /*RAHIM COMMENTED THIS OUT*/
-  int i;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
+  /*uint      i;*/ /*[Rahim Si Hadj Mohand] COMMENTED THIS OUT*/
+  int i;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
 
   if (pre)
     pre(t, tname, data);
@@ -855,8 +855,8 @@ iterate_parallel_cluster(pccluster t, uint tname, uint pardepth,
   uint     *tname1, tname2;
 #ifdef USE_OPENMP
   uint      nthreads;		/* HACK: Solaris workaround */
-  int i;           /*RAHIM Used int instead of uint because Window OpenMP recognizes only signed integers*/
-#else                       /*RAHIM Added this clause*/
+  int i;           /*[Rahim Si Hadj Mohand] Used int instead of uint because OpenMP 2.0  recognizes only signed integers*/
+#else                       /*[Rahim Si Hadj Mohand] Added this clause*/
   uint      i;
 #endif
  

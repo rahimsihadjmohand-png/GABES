@@ -218,199 +218,199 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="visualize.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="uniform.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="truncation.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="tri2drt0.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="tri2dp1.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="tri2d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="tet3drt0.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="tet3dp1.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="tet3d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="surface3d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="sparsepattern.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="sparsematrix.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="singquad2d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="singquad1d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="settings.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="rkmatrix.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="realavector.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="parameters.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="opencl.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="oclbem3d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="matrixnorms.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="macrosurface3d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="laplaceoclbem3d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="laplacebem3d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="laplacebem2d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="krylovsolvers.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="krylov.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="kernelmatrix.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ie1d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="hmatrix.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="helmholtzoclbem3d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="helmholtzbem3d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="hcoarsen.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="harith2.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="harith.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="h2update.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="h2matrix.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="h2compression.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="h2arith.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="gaussquad.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="factorizations.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="eigensolvers.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="duniform.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="dh2matrix.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="dh2compression.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ddcluster.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="dclusteroperator.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="dclusterbasis.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="dcluster.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="dblock.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="curve2d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="clusteroperator.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="clustergeometry.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="clusterbasis.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="cluster.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="block.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="bem3d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="bem2d.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="basic.c">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
-    <ClCompile Include="avector.c">
-      <Filter>Resource Files</Filter>
+    <ClCompile Include="aca.c">
+      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="amatrix.c">
-      <Filter>Resource Files</Filter>
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="aca.c">
-      <Filter>Resource Files</Filter>
+    <ClCompile Include="avector.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="basic.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="bem2d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="bem3d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="block.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="cluster.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="clusterbasis.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="clustergeometry.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="clusteroperator.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="curve2d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="dblock.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="dcluster.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="dclusterbasis.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="dclusteroperator.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ddcluster.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="dh2compression.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="dh2matrix.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="duniform.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="eigensolvers.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="factorizations.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="gaussquad.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="h2arith.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="h2compression.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="h2matrix.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="h2update.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="harith.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="harith2.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="hcoarsen.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="helmholtzbem3d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="helmholtzoclbem3d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="hmatrix.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ie1d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kernelmatrix.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="krylov.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="krylovsolvers.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="laplacebem2d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="laplacebem3d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="laplaceoclbem3d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="macrosurface3d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="matrixnorms.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="oclbem3d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="opencl.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="parameters.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="realavector.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="rkmatrix.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="settings.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="singquad1d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="singquad2d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="sparsematrix.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="sparsepattern.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="surface3d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tet3d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tet3dp1.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tet3drt0.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tri2d.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tri2dp1.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tri2drt0.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="truncation.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="uniform.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="visualize.c">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="laplacebem3d.cl">
-      <Filter>Resource Files</Filter>
-    </None>
     <None Include="helmholtzbem3d.cl">
-      <Filter>Resource Files</Filter>
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="laplacebem3d.cl">
+      <Filter>Source Files</Filter>
     </None>
   </ItemGroup>
 </Project>

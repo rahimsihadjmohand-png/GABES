@@ -63,22 +63,22 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(IncludePath);$(DIRECTX_DIR)\Include;$(SolutionDir)\H2Lib;$(BLAS_DIR)\include;$(CAIRO_DIR)\include</IncludePath>
+    <IncludePath>$(IncludePath);$(SolutionDir)\H2Lib;$(DIRECTX_DIR)\Include;$(BLAS_DIR)\include;$(CAIRO_DIR)\include</IncludePath>
     <LibraryPath>$(LibraryPath);$(SolutionDir)\bin\H2Lib\Debug;$(DIRECTX_DIR)\lib\x64;$(BLAS_DIR)\lib;$(CAIRO_DIR)\lib\x64</LibraryPath>
     <ExecutablePath>$(ExecutablePath)</ExecutablePath>
     <OutDir>$(SolutionDir)\bin\GABES\Debug</OutDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(IncludePath);$(DIRECTX_DIR)\Include;$(SolutionDir)\H2Lib;$(BLAS_DIR)\include;$(CAIRO_DIR)\include</IncludePath>
-    <LibraryPath>$(LibraryPath);$(DIRECTX_DIR)\lib\x64;$(SolutionDir)\bin\H2Lib\Release;$(BLAS_DIR)\lib;$(CAIRO_DIR)\lib\x64</LibraryPath>
+    <IncludePath>$(IncludePath);$(SolutionDir)\H2Lib;$(DIRECTX_DIR)\Include;$(BLAS_DIR)\include;$(CAIRO_DIR)\include</IncludePath>
+    <LibraryPath>$(LibraryPath);$(SolutionDir)\bin\H2Lib\Release;$(DIRECTX_DIR)\lib\x64;$(BLAS_DIR)\lib;$(CAIRO_DIR)\lib\x64</LibraryPath>
     <ExecutablePath>$(ExecutablePath)</ExecutablePath>
     <OutDir>$(SolutionDir)\bin\GABES\Release</OutDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Static Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(IncludePath);$(DIRECTX_DIR)\Include;$(SolutionDir)\H2Lib;$(BLAS_DIR)\include;$(CAIRO_DIR)\include</IncludePath>
-    <LibraryPath>$(LibraryPath);$(DIRECTX_DIR)\lib\x64;$(SolutionDir)\bin\H2Lib\Static Release;$(BLAS_DIR)\lib;$(CAIRO_DIR)\lib\x64</LibraryPath>
+    <IncludePath>$(IncludePath);$(SolutionDir)\H2Lib;$(DIRECTX_DIR)\Include;$(BLAS_DIR)\include;$(CAIRO_DIR)\include</IncludePath>
+    <LibraryPath>$(LibraryPath);$(SolutionDir)\bin\H2Lib\Static Release;$(DIRECTX_DIR)\lib\x64;$(BLAS_DIR)\lib;$(CAIRO_DIR)\lib\x64</LibraryPath>
     <ExecutablePath>$(ExecutablePath)</ExecutablePath>
     <OutDir>$(SolutionDir)\bin\GABES\Static Release</OutDir>
   </PropertyGroup>
@@ -112,9 +112,11 @@
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <PostBuildEvent>
-      <Command>copy /Y "$(BLAS_DIR)\bin\libopenblas.dll" "$(OutDir)"
+      <Command>
+copy /Y "$(BLAS_DIR)\bin\libopenblas.dll" "$(OutDir)"
 
-copy /Y "$(CAIRO_DIR)\lib\x64\cairo.dll" "$(OutDir)"</Command>
+copy /Y "$(CAIRO_DIR)\lib\x64\cairo.dll" "$(OutDir)"
+</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">

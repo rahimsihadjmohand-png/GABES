@@ -1,0 +1,149 @@
+H2LIB - NOTICE OF MODIFICATIONS
+===============================
+
+This folder contains a MODIFIED version of H2Lib, distributed as part of
+GABES: Graphical & Accelerated Boundary Element Solver.
+
+Original work : H2Lib
+                https://github.com/H2Lib/H2Lib
+                Copyright by the H2Lib authors (see the AUTHORS file and
+                the notices in the individual source files)
+Based on      : commit 7f455fe6fbbc7c0e2fe3f4dadc73b7212f5892d7
+                (branch master, 2026-06-01), directory "Library"
+Licence       : GNU Lesser General Public License, version 3 (LGPLv3)
+
+Modified by   : Rahim Si Hadj Mohand
+Project       : https://github.com/rahimsihadjmohand-png/GABES
+
+The modifications listed below are distributed under the same licence as
+H2Lib, the GNU Lesser General Public License, version 3. This modified
+version is not an official H2Lib release, and it is not endorsed by the
+H2Lib authors.
+
+
+1. DATES
+--------
+
+The letters below are used in sections 3 and 4 to date each modification:
+
+  [A] July 2026     first published 2026-10-03, GABES commit c6ef994
+  [B] 2026-12-23    GABES commit d75fe6f
+  [C] 2026-12-24    GABES commit bb38966
+
+
+2. SUMMARY
+----------
+
+  Modified H2Lib source files : 14
+  Added files                 : 2
+  Removed files               : 0
+
+The other 117 source files of the "Library" directory are unchanged,
+apart from possible differences in line endings, spacing or blank lines.
+
+
+3. MODIFIED FILES
+-----------------
+
+Line numbers refer to GABES commit 9caf775 (2026-12-25).
+
+aca.c
+  [A] decomp_partialaca_rkmatrix (lines 275-281)
+      Added a test that ends the iteration when the pivot element is
+      exactly zero, to avoid a division by zero.
+
+basic.c
+  [B] Include directives (lines 20-23)
+      Cairo headers included as <cairo.h> and <cairo-pdf.h> instead of
+      <cairo/cairo.h> and <cairo/cairo-pdf.h>.
+
+basic.h
+  [B] Include directives (lines 27-28)
+      Cairo header included as <cairo.h> instead of <cairo/cairo.h>.
+
+bem3d.c
+  [A] assemble_cc_near_bem3d (lines 1165-1179)
+  [A] assemble_cc_far_bem3d (lines 1457-1470)
+      OpenMP loop index "s" changed from unsigned to signed int, and its
+      declaration moved before the parallel region.
+
+block.c
+  [A] iterate_rowlist (lines 879-882)
+      Loop indices "i" and "j" changed from unsigned to signed int when
+      OpenMP is used.
+  [A] iterate_collist (lines 1037-1042)
+      OpenMP loop index "j" changed from unsigned to signed int.
+  [B] Include directives (lines 12-13)
+      Cairo header included as <cairo.h> instead of <cairo/cairo.h>.
+
+block.h
+  [B] Include directives (lines 30-31)
+      Cairo header included as <cairo.h> instead of <cairo/cairo.h>.
+
+cluster.c
+  [A] iterate_cluster (lines 831-832)
+      Loop index "i" changed from unsigned to signed int.
+  [A] iterate_parallel_cluster (lines 858-861)
+      OpenMP loop index "i" changed from unsigned to signed int.
+
+clusterbasis.c
+  [A] iterate_parallel_clusterbasis (lines 429-430)
+  [A] forward_parallel_clusterbasis_avector (lines 584-589)
+  [A] backward_parallel_clusterbasis_avector (lines 813-818)
+  [A] compress_parallel_clusterbasis_amatrix (lines 1113-1118)
+      OpenMP loop index "i" changed from unsigned to signed int.
+
+curve2d.h
+  [B] Include directives (lines 38-39)
+      Cairo header included as <cairo.h> instead of <cairo/cairo.h>.
+
+ddcluster.c
+  [A] build_regular_dd_cluster (line 149)
+  [A] build_adaptive_dd_cluster (line 501)
+      Pointer "c" initialised to NULL.
+
+factorizations.c
+  [A] qrdecomp_amatrix (line 2175)
+      Comment added. No change to the code.
+
+h2compression.c
+  [A] unify_parallel_clusterbasis (lines 2380-2386)
+      OpenMP loop index "i" changed from unsigned to signed int.
+
+h2matrix.c
+  [A] iterate_h2matrix (lines 580-585)
+      OpenMP loop index "j" changed from unsigned to signed int.
+  [A] iterate_rowlist (lines 827-832)
+      Loop indices "i" and "j" changed from unsigned to signed int when
+      OpenMP is used.
+  [A] iterate_collist (lines 992-997)
+      OpenMP loop index "j" changed from unsigned to signed int.
+
+h2matrix.h
+  [B] Include directives (lines 31-32)
+      Cairo header included as <cairo.h> instead of <cairo/cairo.h>.
+
+
+4. ADDED FILES
+--------------
+
+These files are not part of the original H2Lib distribution:
+
+  H2Lib.vcxproj           Visual Studio project file   [A], updated [B] [C]
+  H2Lib.vcxproj.filters   Visual Studio filters file   [A]
+
+
+5. REASONS FOR THE MODIFICATIONS
+--------------------------------
+
+Signed loop indices   OpenMP 2.0, as implemented by the Microsoft Visual
+                      C++ /openmp option, requires the index of a parallel
+                      "for" loop to be a signed integer.
+
+Cairo include paths   Adapted to the directory layout of the
+                      cairo-windows package.
+
+Zero pivot test       Prevents a division by zero in the partially
+                      pivoted adaptive cross approximation (ACA).
+
+NULL initialisation   Gives the pointer a defined value before use.

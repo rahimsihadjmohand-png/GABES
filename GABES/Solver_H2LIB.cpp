@@ -1,11 +1,29 @@
+// GABES: Graphical & Accelerated Boundary Element Solver
+// Copyright (C) 2026 Rahim Si Hadj Mohand
+//
+// This file is part of GABES.
+//
+// GABES is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, version 3 of the License.
+//
+// GABES is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with GABES. If not, see <https://www.gnu.org/licenses/>.
+//
+// SPDX-License-Identifier: GPL-3.0-only
+
+
+
+
 #include "pch.h"
 #include "Model.h"
 #include "resource.h"
 #include "Solver_H2LIB.h"
-
-
-
-
 
 
 using BEM_3D::Vertex;
@@ -27,7 +45,8 @@ double Model::m_Precond_tol = 5.0E-2;
 
 
 // The callback function used to compute the block entries: It is used as (entry) callback in H2Lib
-void cmpbl(const uint* ridx, const uint* cidx, void* data, const bool ntrans, pamatrix A)
+// This is the implementation of our first on-request (On-the-fly) evaluation algorithm 
+void ComputeBlock(const uint* ridx, const uint* cidx, void* data, const bool ntrans, pamatrix A)
 {
 	// Transform the data pointer to a model Object
 	Model* pObj = (Model*)data;
@@ -310,7 +329,7 @@ void BuildH_Matrix(void* data,
 
 		if (G->r)
 		{
-			decomp_partialaca_rkmatrix(cmpbl,
+			decomp_partialaca_rkmatrix(ComputeBlock,
 				(void*)pObj,
 				G->rc->idx,
 				G->rc->size,
@@ -325,7 +344,7 @@ void BuildH_Matrix(void* data,
 		}
 		else if (G->f)
 		{
-			cmpbl(G->rc->idx,
+			ComputeBlock(G->rc->idx,
 				G->cc->idx,
 				(void*)pObj,
 				false,
