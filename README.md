@@ -16,7 +16,7 @@ This release introduces a major update to GABES, bringing substantial improvemen
 
 1\. Replaced the previous AHMED-based H-matrix implementation with H2Lib;
 
-2\. Replaced Intel oneMKL BLAS with OpenBLAS;
+2\. Used two distinct implementations for BLAS and LAPACK: OpenBLAS and Intel OneMKL
 
 3\. Replaced the vcpkg-based Cairo dependency with cairo-windows;
 
