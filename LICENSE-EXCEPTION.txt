@@ -1,0 +1,43 @@
+GABES - ADDITIONAL PERMISSION
+=============================
+
+GABES: Graphical & Accelerated Boundary Element Solver
+Copyright (C) 2026 Rahim Si Hadj Mohand
+
+GABES is licensed under the GNU General Public License, version 3 (see the
+LICENSE file), with the following additional permission.
+
+
+Additional permission under GNU GPL version 3 section 7
+
+If you modify this Program, or any covered work, by linking or combining it
+with any of the libraries listed below (or a modified version of any of
+those libraries), containing parts covered by the terms of that library's
+license, the licensors of this Program grant you additional permission to
+convey the resulting work.
+
+  1. Intel oneAPI Math Kernel Library (oneMKL), including the Intel OpenMP
+     runtime library and the Intel compiler runtime libraries distributed
+     with it.
+     License: the Intel license terms accompanying those libraries.
+
+  2. Microsoft D3DX9, the utility library of the Microsoft DirectX SDK
+     (d3dx9.lib and D3DX9_43.dll).
+     License: the Microsoft license terms accompanying that library.
+
+  3. Microsoft Visual C++ runtime libraries, including the C and C++
+     runtime libraries, the OpenMP runtime library and the Microsoft
+     Foundation Classes (MFC), linked statically or dynamically.
+     License: the Microsoft Visual Studio license terms.
+
+You must still comply with the license of each of these libraries. This
+permission does not grant any right in the libraries themselves.
+
+This permission applies only to the parts of GABES whose copyright is held
+by the licensors named above. It does not change the license of any
+third-party component, including H2Lib, which remains under the GNU Lesser
+General Public License, version 3.
+
+If you convey a modified version of GABES, you may remove this additional
+permission from your version, as provided by section 7 of the GNU General
+Public License, version 3.

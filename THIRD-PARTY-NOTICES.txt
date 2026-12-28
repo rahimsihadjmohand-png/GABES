@@ -1,0 +1,128 @@
+GABES - THIRD-PARTY NOTICES (SOURCE CODE)
+=========================================
+
+GABES: Graphical & Accelerated Boundary Element Solver
+Copyright (C) 2026 Rahim Si Hadj Mohand
+Licensed under the GNU General Public License, version 3 (see LICENSE),
+with the additional permission described in LICENSE-EXCEPTION.txt.
+
+This file applies to the GABES SOURCE CODE only. It has two parts:
+
+  Part A   third-party material included in this repository
+  Part B   external libraries needed to build GABES, which are NOT
+           included in this repository
+
+Binary releases of GABES (installer and portable version) come with their
+own notices, which list the exact libraries and versions they contain,
+together with the corresponding license texts.
+
+Each third-party component remains under its own license and is the
+property of its respective owners.
+
+
+PART A - INCLUDED IN THIS REPOSITORY
+====================================
+
+A.1  H2Lib (modified version)
+-----------------------------
+Purpose    : hierarchical matrices (H-matrices) and related solvers
+Location   : H2Lib/
+Website    : http://www.h2lib.org/
+Repository : https://github.com/H2Lib/H2Lib
+Copyright  : the H2Lib authors (see H2Lib/AUTHORS.txt and the notices in
+             the individual source files)
+License    : GNU Lesser General Public License, version 3
+             (see "Third-party licenses/H2Lib/LICENSE.txt"). That license
+             supplements the GNU General Public License, version 3, whose
+             text is in the LICENSE file of GABES.
+Changes    : modified for GABES (see H2Lib/MODIFICATIONS.txt)
+
+A.2  Microsoft MFC application template
+---------------------------------------
+Purpose    : starting point of the GABES user interface
+Location   : GABES.cpp, GABES.h, GABESDoc.cpp, GABESDoc.h, GABESView.cpp,
+             GABESView.h, MainFrm.cpp, MainFrm.h, framework.h and
+             targetver.h, in the GABES/ folder
+Copyright  : Microsoft Corporation
+License    : Microsoft license terms (see the notice at the top of each
+             of these files)
+Changes    : modified for GABES, except targetver.h. The original
+             Microsoft notices have been kept.
+
+
+PART B - EXTERNAL LIBRARIES, NOT INCLUDED
+=========================================
+
+The libraries below must be obtained separately by anyone who builds GABES.
+Their files are not part of this repository.
+
+B.1  OpenBLAS
+-------------
+Purpose    : linear algebra (BLAS and LAPACK), used by H2Lib
+Website    : https://github.com/OpenMathLib/OpenBLAS
+Copyright  : The OpenBLAS Project
+License    : BSD 3-Clause License
+
+The Visual Studio projects and Dependencies.props.example are configured for
+OpenBLAS, so that GABES can be compiled without changing the project settings.
+
+Another compatible BLAS and LAPACK implementation may be used after changing
+these settings. Official binary releases may be built with a different
+implementation, such as Intel oneMKL. The notices supplied with each release
+state which one it contains.
+
+B.2  Cairo (cairo-windows build)
+--------------------------------
+Purpose    : drawing of the H-matrix block partitions
+Website    : https://www.cairographics.org
+Build      : https://github.com/preshing/cairo-windows (version 1.17.2)
+Copyright  : the Cairo authors
+License    : Cairo library (cairo.dll): GNU Lesser General Public License,
+             version 2.1, or Mozilla Public License, version 1.1
+             cairo-windows build script: The Unlicense (public domain)
+
+The Visual Studio projects and Dependencies.props.example are configured for
+cairo-windows, which is the recommended build for compiling GABES. Its
+cairo.dll also contains pixman, libpng, zlib and FreeType, each under its
+own license.
+
+Another build of Cairo may be used after changing these settings. It may
+contain or require different libraries.
+
+B.3  Microsoft DirectX SDK (June 2010)
+--------------------------------------
+Purpose    : 3D display (Direct3D 9 and D3DX9)
+Website    : https://www.microsoft.com/en-us/download/details.aspx?id=6812
+Copyright  : Microsoft Corporation
+License    : Microsoft Software License Terms (proprietary). For reference,
+             a copy of the SDK license documents is in
+             "Third-party licenses/DirectX 9.0 License Agreements".
+
+B.4  Microsoft Visual C++ libraries
+-----------------------------------
+Purpose    : C and C++ runtime, OpenMP runtime, Parallel Patterns Library
+             and Microsoft Foundation Classes (MFC)
+Website    : https://visualstudio.microsoft.com
+Copyright  : Microsoft Corporation
+License    : Microsoft Visual Studio license terms (proprietary)
+
+
+IF YOU BUILD OR DISTRIBUTE GABES
+================================
+
+The BLAS and Cairo implementations may differ from one build to another, and
+so may their licenses. If you distribute a compiled version of GABES, you
+are responsible for:
+
+  - identifying the libraries and versions that your build really uses;
+  - checking that their licenses allow you to distribute them with GABES;
+  - supplying the notices and license texts that they require.
+
+
+TRADEMARKS
+==========
+
+Intel is a trademark of Intel Corporation or its subsidiaries. Microsoft,
+DirectX, Visual C++, Visual Studio and Windows are trademarks of the
+Microsoft group of companies. GABES is not affiliated with, or endorsed by,
+the owners of the components listed in this file.
