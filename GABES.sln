@@ -10,18 +10,28 @@ EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
+		MKL Release|x64 = MKL Release|x64
+		MKL Static Release|x64 = MKL Static Release|x64
 		Release|x64 = Release|x64
 		Static Release|x64 = Static Release|x64
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{E2AE54AF-4422-5AE9-E81E-E41B00893B35}.Debug|x64.ActiveCfg = Debug|x64
 		{E2AE54AF-4422-5AE9-E81E-E41B00893B35}.Debug|x64.Build.0 = Debug|x64
+		{E2AE54AF-4422-5AE9-E81E-E41B00893B35}.MKL Release|x64.ActiveCfg = MKL Release|x64
+		{E2AE54AF-4422-5AE9-E81E-E41B00893B35}.MKL Release|x64.Build.0 = MKL Release|x64
+		{E2AE54AF-4422-5AE9-E81E-E41B00893B35}.MKL Static Release|x64.ActiveCfg = MKL Static Release|x64
+		{E2AE54AF-4422-5AE9-E81E-E41B00893B35}.MKL Static Release|x64.Build.0 = MKL Static Release|x64
 		{E2AE54AF-4422-5AE9-E81E-E41B00893B35}.Release|x64.ActiveCfg = Release|x64
 		{E2AE54AF-4422-5AE9-E81E-E41B00893B35}.Release|x64.Build.0 = Release|x64
 		{E2AE54AF-4422-5AE9-E81E-E41B00893B35}.Static Release|x64.ActiveCfg = Static Release|x64
 		{E2AE54AF-4422-5AE9-E81E-E41B00893B35}.Static Release|x64.Build.0 = Static Release|x64
 		{FAAAAB5E-0EA2-4735-8FB9-3CFBF44626FA}.Debug|x64.ActiveCfg = Debug|x64
 		{FAAAAB5E-0EA2-4735-8FB9-3CFBF44626FA}.Debug|x64.Build.0 = Debug|x64
+		{FAAAAB5E-0EA2-4735-8FB9-3CFBF44626FA}.MKL Release|x64.ActiveCfg = MKL Release|x64
+		{FAAAAB5E-0EA2-4735-8FB9-3CFBF44626FA}.MKL Release|x64.Build.0 = MKL Release|x64
+		{FAAAAB5E-0EA2-4735-8FB9-3CFBF44626FA}.MKL Static Release|x64.ActiveCfg = MKL Static Release|x64
+		{FAAAAB5E-0EA2-4735-8FB9-3CFBF44626FA}.MKL Static Release|x64.Build.0 = MKL Static Release|x64
 		{FAAAAB5E-0EA2-4735-8FB9-3CFBF44626FA}.Release|x64.ActiveCfg = Release|x64
 		{FAAAAB5E-0EA2-4735-8FB9-3CFBF44626FA}.Release|x64.Build.0 = Release|x64
 		{FAAAAB5E-0EA2-4735-8FB9-3CFBF44626FA}.Static Release|x64.ActiveCfg = Static Release|x64
