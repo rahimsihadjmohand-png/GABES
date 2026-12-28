@@ -96,7 +96,7 @@
     <IncludePath>$(IncludePath);$(SolutionDir)\H2Lib;$(DIRECTX_DIR)\Include;$(BLAS_DIR)\include;$(CAIRO_DIR)\include</IncludePath>
     <LibraryPath>$(LibraryPath);$(SolutionDir)\bin\H2Lib\Debug;$(DIRECTX_DIR)\lib\x64;$(BLAS_DIR)\lib;$(CAIRO_DIR)\lib\x64</LibraryPath>
     <ExecutablePath>$(ExecutablePath)</ExecutablePath>
-    <OutDir>$(SolutionDir)\bin\GABES\MKL Release</OutDir>
+    <OutDir>$(SolutionDir)\bin\GABES\Debug</OutDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
