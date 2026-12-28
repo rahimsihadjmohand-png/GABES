@@ -16,7 +16,7 @@ This release introduces a major update to GABES, bringing substantial improvemen
 
 1\. Replaced the previous AHMED-based H-matrix implementation with H2Lib;
 
-2\. Replaced Intel oneMKL BLAS with OpenBLAS;
+2\. Used two distinct implementations for BLAS and LAPACK: OpenBLAS and Intel OneMKL
 
 3\. Replaced the vcpkg-based Cairo dependency with cairo-windows;
 
@@ -61,7 +61,7 @@ Official GABES releases include a Windows installer and a portable release, so u
 
 Official releases are built with Intel oneMKL. Users of these releases do not need to install oneMKL or OpenBLAS.
 
-> \\\*\\\*About Windows SmartScreen:\\\*\\\* GABES is currently unsigned because a code-signing certificate has not yet been acquired. Consequently, Windows SmartScreen may display a warning when launching the installer or executable. To ensure authenticity, download GABES only from the official GABES repository. If a SmartScreen warning appears, select \\\*\\\*More info\\\*\\\*, then \\\*\\\*Run anyway\\\*\\\*.
+> **About Windows SmartScreen:** GABES is currently unsigned because a code-signing certificate has not yet been acquired. Consequently, Windows SmartScreen may display a warning when launching the installer or executable. To ensure authenticity, download GABES only from the official GABES repository. If a SmartScreen warning appears, select **More info**, then **Run anyway**.
 
 Source-code archives for each official release are also available on the release page. Repository updates may occur before a new release is published; users needing the newest source code can obtain it directly from the main repository page.
 
@@ -118,11 +118,11 @@ Update the following paths in `Dependencies.props` to match your installation lo
 
 |Path|Library|Required for|
 |-|-|-|
-|`DIRECTX\\\_DIR`|DirectX SDK (June 2010)|All configurations|
-|`CAIRO\\\_DIR`|cairo-windows|All configurations|
-|`BLAS\\\_DIR`|OpenBLAS|Debug, Release, Static Release|
-|`MKL\\\_DIR`|Intel oneMKL|MKL Release, MKL Static Release|
-|`INTEL\\\_OMP\\\_DIR`|Intel OpenMP runtime (in the `compiler` folder of Intel oneAPI)|MKL Release, MKL Static Release|
+|`DIRECTX_DIR`|DirectX SDK (June 2010)|All configurations|
+|`CAIRO_DIR`|cairo-windows|All configurations|
+|`BLAS_DIR`|OpenBLAS|Debug, Release, Static Release|
+|`MKL_DIR`|Intel oneMKL|MKL Release, MKL Static Release|
+|`INTEL_OMP_DIR`|Intel OpenMP runtime (in the `compiler` folder of Intel oneAPI)|MKL Release, MKL Static Release|
 
 ### 1.6. Code Compilation
 
@@ -156,17 +156,17 @@ After H2Lib has been built, build the GABES project in the same configuration. R
 
 To run GABES from Visual Studio, set it as the Startup Project and select **Debug > Start Debugging** (F5). In Debug configuration, the debugger loads debugging symbols and monitors execution. It stops at breakpoints or runtime errors, helping developers trace execution, diagnose issues, and fix bugs.
 
-> \\\*\\\*Note:\\\*\\\* Debug builds include symbols that facilitate development and debugging, but produce larger and generally slower executables. The performance drop can be particularly significant for a scientific computing application such as GABES. Use one of the Release configurations for the final executable intended for deployment. 
+> **Note:** Debug builds include symbols that facilitate development and debugging, but produce larger and generally slower executables. The performance drop can be particularly significant for a scientific computing application such as GABES. Use one of the Release configurations for the final executable intended for deployment. 
 
 #### Static Release Configurations
 
 The **Static Release** and **MKL Static Release** configurations link the Microsoft Foundation Classes (MFC) and the C/C++ runtime libraries statically, reducing the need for separately installed Microsoft runtime DLLs. Build both H2Lib and GABES using the same configuration to ensure consistent runtime-library settings.
 
-Static linking does not remove every DLL dependency. Cairo and D3DX9 (`D3DX9\\\_43.dll`) are still loaded dynamically, as is OpenBLAS in **Static Release**. The OpenMP runtime also remains a DLL: `vcomp140.dll` (Microsoft) with OpenBLAS, or `libiomp5md.dll` (Intel) with oneMKL.
+Static linking does not remove every DLL dependency. Cairo and D3DX9 (`D3DX9_43.dll`) are still loaded dynamically, as is OpenBLAS in **Static Release**. The OpenMP runtime also remains a DLL: `vcomp140.dll` (Microsoft) with OpenBLAS, or `libiomp5md.dll` (Intel) with oneMKL.
 
 #### Intel oneMKL Configurations
 
-In **MKL Release** and **MKL Static Release**, oneMKL itself is linked statically, so no `mkl\\\_\\\*.dll` file is required at run time. The libraries are listed explicitly in the project settings. Leave the **Use oneMKL** property of the Intel Visual Studio integration set to **No**, and do not enable the 64-bit integer (ILP64) interface.
+In **MKL Release** and **MKL Static Release**, oneMKL itself is linked statically, so no `mkl_*.dll` file is required at run time. The libraries are listed explicitly in the project settings. Leave the **Use oneMKL** property of the Intel Visual Studio integration set to **No**, and do not enable the 64-bit integer (ILP64) interface.
 
 These configurations use the Intel OpenMP runtime instead of the Microsoft one, so `vcomp.lib` is excluded in the linker settings. Loading both runtimes in the same program should be avoided.
 

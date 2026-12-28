@@ -54,7 +54,8 @@ PART B - EXTERNAL LIBRARIES, NOT INCLUDED
 =========================================
 
 The libraries below must be obtained separately by anyone who builds GABES.
-Their files are not part of this repository.
+Their files are not part of this repository. Only one of the two linear
+algebra libraries, OpenBLAS or Intel oneMKL, is needed for a given build.
 
 B.1  OpenBLAS
 -------------
@@ -63,15 +64,24 @@ Website    : https://github.com/OpenMathLib/OpenBLAS
 Copyright  : The OpenBLAS Project
 License    : BSD 3-Clause License
 
-The Visual Studio projects and Dependencies.props.example are configured for
-OpenBLAS, so that GABES can be compiled without changing the project settings.
+Used by the Debug, Release and Static Release configurations.
+
+B.2  Intel oneAPI Math Kernel Library (oneMKL)
+----------------------------------------------
+Purpose    : linear algebra (BLAS and LAPACK), used by H2Lib, with the Intel
+             OpenMP runtime library (libiomp5md.dll)
+Website    : https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+Copyright  : Intel Corporation
+License    : Intel license terms supplied with oneMKL and the Intel OpenMP
+             runtime library (proprietary). See also LICENSE-EXCEPTION.txt.
+
+Used by the MKL Release and MKL Static Release configurations.
 
 Another compatible BLAS and LAPACK implementation may be used after changing
-these settings. Official binary releases may be built with a different
-implementation, such as Intel oneMKL. The notices supplied with each release
-state which one it contains.
+the project settings. The notices supplied with each binary release state
+which one it contains.
 
-B.2  Cairo (cairo-windows build)
+B.3  Cairo (cairo-windows build)
 --------------------------------
 Purpose    : drawing of the H-matrix block partitions
 Website    : https://www.cairographics.org
@@ -89,7 +99,7 @@ own license.
 Another build of Cairo may be used after changing these settings. It may
 contain or require different libraries.
 
-B.3  Microsoft DirectX SDK (June 2010)
+B.4  Microsoft DirectX SDK (June 2010)
 --------------------------------------
 Purpose    : 3D display (Direct3D 9 and D3DX9)
 Website    : https://www.microsoft.com/en-us/download/details.aspx?id=6812
@@ -98,7 +108,7 @@ License    : Microsoft Software License Terms (proprietary). For reference,
              a copy of the SDK license documents is in
              "Third-party licenses/DirectX 9.0 License Agreements".
 
-B.4  Microsoft Visual C++ libraries
+B.5  Microsoft Visual C++ libraries
 -----------------------------------
 Purpose    : C and C++ runtime, OpenMP runtime, Parallel Patterns Library
              and Microsoft Foundation Classes (MFC)
